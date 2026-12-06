@@ -36,7 +36,8 @@ export async function buildCourse(root, output) {
     const context = course.shortTitle + ' · ' + course.term;
     const attached = new Set(overview.topics.flatMap(topic => topic.projects || []));
     const remaining = relatedWork(catalog, id).filter(item => !attached.has(item.slug));
-    await writeFile(path.join(destination, 'index.html'), head(course.title, false) + '<body class="course-contents-page"><a class="skip-link" href="#content">Skip to course contents</a><header class="site-header collection-header">' + renderSectionNav('../../', 'courses') + '</header><main id="content" class="course-contents"><h1>' + escape(course.title) + '</h1><p class="study-context">' + escape(course.term) + '</p><p class="course-intro">' + escape(overview.summary) + '</p>' + renderOverview(overview, catalog) + renderRelatedWork(remaining) + '</main>' + footer(context));
+    const companion = course.companion ? '<p><a class="text-link" href="' + escape(course.companion.url) + '">' + escape(course.companion.label) + '</a></p>' : '';
+    await writeFile(path.join(destination, 'index.html'), head(course.title, false) + '<body class="course-contents-page"><a class="skip-link" href="#content">Skip to course contents</a><header class="site-header collection-header">' + renderSectionNav('../../', 'courses') + '</header><main id="content" class="course-contents"><h1>' + escape(course.title) + '</h1><p class="study-context">' + escape(course.term) + '</p><p class="course-intro">' + escape(overview.summary) + '</p>' + companion + renderOverview(overview, catalog) + renderRelatedWork(remaining) + '</main>' + footer(context));
     count++;
     for (const [index, chapter] of course.chapters.entries()) {
       const body = await readFile(path.join(content, safeId(chapter.slug) + '.html'), 'utf8');

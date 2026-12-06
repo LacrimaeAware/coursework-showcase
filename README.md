@@ -12,7 +12,7 @@ College projects, notes and essays in mathematics, computing, biology and philos
 | --- | --- |
 | [Deep Learning](https://lacrimaeaware.github.io/coursework-showcase/courses/deep-learning/) | Classifiers, backpropagation, convolution, image regression, segmentation, detection and airline forecasting |
 | [Dealing with Data II](https://lacrimaeaware.github.io/coursework-showcase/courses/dealing-with-data/) | R summaries, ANOVA, regression and predictor adjustment |
-| [Systems biology](https://lacrimaeaware.github.io/coursework-showcase/courses/systems-biology/) | Enzyme kinetics, inhibition, lac feedback, basins, reaction events and product variability |
+| [Systems biology](https://lacrimaeaware.github.io/coursework-showcase/courses/systems-biology/) | Enzyme kinetics, inhibition, lac feedback, basins, reaction events and product variability. [Explore the weekly simulations](https://lacrimaeaware.github.io/systems-biology-explorer/) |
 | [Number Theory](https://lacrimaeaware.github.io/coursework-showcase/courses/number-theory/) | Proof, induction, division, congruences, arithmetic functions and quadratic residues |
 | [Calculus III](https://lacrimaeaware.github.io/coursework-showcase/courses/calculus-3/) | Vectors, arc length, curvature, motion and partial derivatives |
 | [Programming Concepts](https://lacrimaeaware.github.io/coursework-showcase/courses/programming-concepts/) | Python programs using loops, functions, files, dictionaries, inheritance and SQLite |

@@ -2,6 +2,10 @@
   "title": "Stochastic and deterministic simulations in systems biology",
   "shortTitle": "Systems biology",
   "term": "Fall 2026",
+  "companion": {
+    "label": "Explore the weekly simulations in Systems Biology Lab",
+    "url": "https://lacrimaeaware.github.io/systems-biology-explorer/"
+  },
   "chapters": [
     {
       "slug": "01-enzyme-kinetics",
