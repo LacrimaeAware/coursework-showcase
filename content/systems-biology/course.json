@@ -3,7 +3,7 @@
   "shortTitle": "Systems biology",
   "term": "Fall 2026",
   "companion": {
-    "label": "Explore the weekly simulations in Systems Biology Lab",
+    "label": "Change model parameters in the interactive Systems Biology Lab",
     "url": "https://lacrimaeaware.github.io/systems-biology-explorer/"
   },
   "chapters": [
@@ -11,49 +11,49 @@
       "slug": "01-enzyme-kinetics",
       "title": "Enzyme reactions and Michaelis–Menten kinetics",
       "shortTitle": "Enzyme kinetics",
-      "summary": "Reaction balances, conserved quantities and the saturation curve.",
+      "summary": "Why does adding more substrate eventually make little difference to the reaction rate?",
       "record": "Enzyme kinetics tutorial"
     },
     {
       "slug": "02-competitive-inhibition",
       "title": "Competitive inhibition",
       "shortTitle": "Competitive inhibition",
-      "summary": "Add inhibitor binding and compare product formation.",
+      "summary": "How long does it take to convert half the substrate when an inhibitor is present?",
       "record": "September 14 exploration"
     },
     {
       "slug": "03-lac-feedback",
       "title": "Lac feedback and stable states",
       "shortTitle": "Lac feedback",
-      "summary": "Connect transport and gene expression through positive feedback.",
+      "summary": "How can two cells exposed to the same input settle at different protein levels?",
       "record": "October 2 lac-model notes"
     },
     {
       "slug": "04-basins-of-attraction",
       "title": "Initial conditions and basins of attraction",
       "shortTitle": "Basins of attraction",
-      "summary": "Map starting states to their long-term destinations.",
+      "summary": "A small change in the initial conditions can switch gene expression from low to high.",
       "record": "October 20–25 initial-condition exercise"
     },
     {
       "slug": "05-stochastic-reactions",
       "title": "Individual reaction events",
       "shortTitle": "Stochastic reactions",
-      "summary": "Compare random reaction paths with continuous rate equations.",
-      "record": "October 19 reading · October 30 reactions · November 1 comparison"
+      "summary": "How closely do individual reactions follow a deterministic prediction?",
+      "record": "October 19 to November 1"
     },
     {
       "slug": "06-product-variability",
       "title": "Product variability and observation time",
       "shortTitle": "Product variability",
-      "summary": "Summarize repeated runs with fixed-time CV maps and inspect time windows.",
+      "summary": "The way we record reaction times changes which runs contribute to the average.",
       "record": "November 6–9 variability exercises"
     },
     {
       "slug": "07-weekly-simulations",
       "title": "Systems biology simulations by week",
       "shortTitle": "Simulations by week",
-      "summary": "Follow the experiments from enzyme kinetics to the two peaks in late LacY expression. Each entry links the model or figure used that week.",
+      "summary": "The fall experiments follow enzyme reactions, gene regulation and the two peaks in LacY expression.",
       "record": "Fall 2026 · through December 4"
     }
   ]

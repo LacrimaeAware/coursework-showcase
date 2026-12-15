@@ -4,9 +4,9 @@ College projects, notes and essays in mathematics, computing, biology and philos
 
 [View the website](https://lacrimaeaware.github.io/coursework-showcase/)
 
-[![A Koch snowflake at the fourth refinement with a control to step through the construction](.github/preview.png)](https://lacrimaeaware.github.io/coursework-showcase/)
+[![The computing directory with a rotating triangle and two edge filters](.github/preview.png)](https://lacrimaeaware.github.io/coursework-showcase/)
 
-On the opening page, move the slider through the Koch construction. Each step replaces every edge with four shorter segments.
+Choose a subject to change the example and the course list together. Rotate a triangle to see how edge filters respond, step through the Koch construction, follow a nerve impulse or read about duality.
 
 - [Kickstarter campaigns](https://lacrimaeaware.github.io/coursework-showcase/projects/kickstarter-funding/). Withhold final backer and update counts to see which months still benefit from fitting separate slopes.
 - [Bitcoin returns](https://lacrimaeaware.github.io/coursework-showcase/projects/bitcoin-forecasting/#errors). Switch from direction to absolute error on the same 459 forecast dates.

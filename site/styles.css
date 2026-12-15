@@ -588,3 +588,68 @@ mjx-assistive-mml { position: absolute !important; width: 1px !important; height
   .work-graphic { float: right; width: 28%; margin: 0 0 6px 16px; }
   #projects .work-list-link > p:not(.entry-context) { clear: right; }
 }
+
+/* Subject examples share the directory's selection and keep the index in view. */
+.collection-page .opening {
+  grid-template-columns: minmax(0,1fr) 45%; min-height: 240px; gap: 4%; padding: 22px 0;
+}
+.collection-page .opening h2 { font-size: clamp(32px,3.2vw,46px); margin-bottom: 11px; max-width: 23ch; }
+.collection-page .opening p { font: 400 18px/1.48 "IBM Plex Sans",sans-serif; max-width: 46ch; color: #385162; margin: 0 0 12px; }
+.collection-page .opening a { font-size: 16px; }
+.subject-figure { width: 100%; min-width: 0; display: grid; place-items: center; }
+.subject-figure .koch { height: 155px; margin: 0; }
+.subject-figure .construction { margin-top: 3px; }
+.subject-figure .essay-art, .subject-figure .impulse { float: none; width: 100%; max-height: 182px; margin: 0; }
+.subject-figure .essay-art { grid-area:auto; }
+.edge-study { width: 100%; max-width: 462px; }
+.edge-study canvas { display: block; width: 100%; height: auto; }
+.edge-study label { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 8px; font-size: 15px; }
+.edge-study input { width: 42%; min-height: 34px; margin: 0; accent-color: var(--teal); cursor: pointer; }
+.edge-study output { width: 4ch; font-variant-numeric:tabular-nums; }
+.collection-page .course-entry {
+  position: relative; display: grid; grid-template-columns: 42px 1fr; align-content: center;
+  gap: 3px 18px; height: 100%; min-height: 91px; padding: 15px 6px 15px 3px;
+}
+.course-entry .course-symbol { grid-area: 1 / 1 / 3 / 2; width: 39px; height: 39px; align-self: center; }
+.course-entry .entry-context, .course-entry h4 { grid-column: 2; margin: 0; }
+.course-name::after { content: ""; position: absolute; inset: 0; }
+.course-entry:has(.course-name:focus-visible) { outline: 2px solid var(--focus); outline-offset:-2px; }
+.course-entry .course-name:focus-visible { outline:0; }
+.course-entry:hover .course-name { color: var(--teal); text-decoration: underline; }
+#essays .work-list-link { grid-template-columns: 18% 34% 1fr; column-gap:4%; padding-block: 42px; align-content:center; }
+#essays :is(h3,.entry-context) { grid-column:2; }
+#essays .work-list-link > p:not(.entry-context), #essays .text-link { grid-column:3; }
+.balance-beam, .turning-ink { transform-box: fill-box; transform-origin:center; }
+@media (prefers-reduced-motion:no-preference) {
+  .course-symbol { transition: transform .2s; }
+  .course-entry:is(:hover,:focus-within) .course-symbol { transform: translateY(-2px) scale(1.07); }
+  .turning-ink { animation: turn-ink 2.6s ease-out; }
+  .balance-beam { animation: settle 2.8s ease-out; }
+  .nerve-wave { stroke-dasharray:1; animation: trace-nerve 1.55s ease-in-out; }
+}
+@keyframes turn-ink { from { transform:rotate(-115deg); } }
+@keyframes settle { 0% { transform:rotate(-17deg); } 43% { transform:rotate(4deg); } 74% { transform:rotate(-2deg); } }
+@keyframes trace-nerve { from { stroke-dashoffset:1; } }
+@media (max-width: 900px) {
+  .collection-page .course-group-list { column-gap: 24px; }
+  .collection-page .course-entry { grid-template-columns: 33px 1fr; column-gap:13px; }
+  .course-entry .course-symbol { width:32px; height:32px; }
+  .subject-figure .construction { font-size:12px; gap:6px; }
+  .subject-figure .construction output { width:114px; }
+  .subject-figure .construction input { width:29%; }
+}
+@media (max-width:720px) {
+  .collection-page .opening { display:block; padding:16px 0 13px; }
+  .collection-page .opening h2 { font-size:clamp(25px,6.6vw,32px); margin-bottom:6px; }
+  .collection-page .opening p { font-size:16px; margin-bottom:5px; line-height:1.35; }
+  .collection-page .opening a { font-size:15px; }
+  .subject-figure { margin-top:12px; }
+  .edge-study { max-width:390px; }
+  .edge-study label { margin:0; font-size:14px; }
+  .subject-figure .koch, .subject-figure .essay-art, .subject-figure .impulse { height:115px; }
+  .collection-page .course-entry { min-height:72px; padding:12px 0; }
+  .course-entry h4 { font-size:17px; line-height:1.32; }
+  .course-entry .entry-context { font-size:13px; }
+  #essays .work-list-link { padding-block:23px; }
+  #essays .work-list-link > p:not(.entry-context) { clear:right; }
+}

@@ -1,26 +1,25 @@
 <section aria-labelledby="lac-feedback">
-  <h2 id="lac-feedback">LacY transport and positive feedback</h2>
-  <p>With external input fixed, the starting amounts of internal inducer and transport protein can determine whether expression settles at a low or high level.</p>
-  <p>TMG is an inducer, a molecule that reduces repression of the lac genes. External TMG surrounds the cell; internal TMG is the amount taken up. LacY is the membrane protein that transports it. More LacY increases uptake, and more internal inducer increases LacY production. This reinforcing cycle is positive feedback.</p>
+  <h2 id="lac-feedback">A self-reinforcing loop</h2>
+  <p>The membrane protein LacY transports TMG into the cell. Inside, TMG relieves repression of the lac genes. The cell makes more LacY, which brings in more TMG.</p>
   <figure>
-    <a href="../../assets/systems-biology/lac-feedback-preview.png" target="_blank" rel="noreferrer" aria-label="Open the full-size lac feedback comparison"><img src="../../assets/systems-biology/lac-feedback-preview.png" width="2304" height="1170" alt="A steady-state LacY curve with two stable branches and an unstable middle branch. At external TMG 18 micromolar, separate low and high initial states approach different LacY levels."></a>
-    <figcaption>Steady states and two initial histories at external TMG \(18\,\mathrm{\mu M}\). <a href="../../assets/systems-biology/lac-feedback-preview.png" target="_blank" rel="noreferrer">Open full-size comparison</a></figcaption>
+    <a href="../../assets/systems-biology/lac-feedback-preview.png" target="_blank" rel="noreferrer" aria-label="Open the full-size lac feedback comparison"><img src="../../assets/systems-biology/lac-feedback-preview.png" width="2304" height="1170" alt="Two stable branches surround an unstable branch. At the same external TMG, low and high starting states approach different LacY levels."></a>
+    <figcaption>At 18 µM external TMG, two different starting states settle at different LacY levels.</figcaption>
   </figure>
 </section>
 <section aria-labelledby="lac-production">
-  <h2 id="lac-production">Uptake, production and loss</h2>
-  <p>The two state variables are normalized internal TMG \(x\) and LacY expression \(y\), measured on a fluorescence scale. External TMG \(T\) remains fixed during each trajectory. The model balances uptake against internal loss and LacY production against protein loss:</p>
-  \[
-  \frac{dx}{dt}=\frac{\beta y-x}{\tau_x}
-  \]
-  \[
-  \frac{dy}{dt}=
-  \frac{\alpha(1+x^2)/(\rho+x^2)-y}{\tau_y}.
-  \]
-  <p>Here \(\beta=0.123T^{0.6}\) controls uptake, \(\alpha\) sets the production scale, and \(\rho\) sets repression strength. The parameters are \(\alpha=100.5\), \(\rho=167.1\) and \(\tau_x=\tau_y=1\); time is illustrative.</p>
-  <p>A stable state attracts nearby trajectories. The solid branches in the figure show stable expression levels; the dashed branch is unstable, so small deviations grow away from it. At the same external TMG level, the two starting states approach different stable expression levels.</p>
+  <h2 id="lac-production">Why the starting point matters</h2>
+  <p>Near either solid branch, small disturbances fade. Near the dashed branch, they can grow. At the same external concentration, the starting amounts of LacY and internal TMG can determine which stable state the cell reaches.</p>
+  <details class="technical">
+    <summary>Uptake, production and loss equations</summary>
+    <div class="technical-content">
+      <p>Let \(x\) denote normalized internal TMG and \(y\) denote LacY expression on a fluorescence scale. External TMG \(T\) stays fixed during each run.</p>
+      \[\frac{dx}{dt}=\frac{\beta y-x}{\tau_x}\]
+      \[\frac{dy}{dt}=\frac{\alpha(1+x^2)/(\rho+x^2)-y}{\tau_y}\]
+      <p>Uptake depends on \(\beta=0.123T^{0.6}\). The production scale is \(\alpha=100.5\), the repression factor is \(\rho=167.1\) and the model uses \(\tau_x=\tau_y=1\) in illustrative time units.</p>
+    </div>
+  </details>
 </section>
 <section aria-labelledby="lac-feedback-code">
-  <h2 id="lac-feedback-code">Python simulation</h2>
-  <p><a href="../../assets/systems-biology/lac_switch.py" download>Download the two-variable simulation</a>. It uses NumPy, SciPy and Matplotlib. Run <code>python lac_switch.py</code> to compare initial histories and vary external TMG with the slider.</p>
+  <h2 id="lac-feedback-code">Try another input</h2>
+  <p>Use the slider in the <a href="../../assets/systems-biology/lac_switch.py" download>Python simulation</a> to vary external TMG. Run <code>python lac_switch.py</code> with NumPy, SciPy and Matplotlib installed.</p>
 </section>

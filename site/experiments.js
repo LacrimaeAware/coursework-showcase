@@ -129,7 +129,7 @@
     slider.addEventListener('input', stop);
     replay.addEventListener('click', play);
     stage(4);
-    if (!reduced.matches && !location.hash) play();
+    if (!reduced.matches && !location.hash && !container.closest('.course-group')) play();
     reduced.addEventListener('change', stop);
     container.hidden = false;
   }

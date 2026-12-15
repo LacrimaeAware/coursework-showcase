@@ -1,4 +1,4 @@
-import { projectFigures } from './figures.mjs';
+import { projectFigures, writingFigures, feature, courseIcon } from './figures.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { loadOverviews, renderOverview, renderRelatedWork, relatedWork, topicAnchor, renderSectionNav, renderBrand, escape } from './build_overviews.mjs';
@@ -72,13 +72,13 @@ export async function buildCourse(root, output) {
   const directory = [];
   for (const [groupIndex, [filename, title]] of groups.entries()) {
     const entries = JSON.parse(await readFile(path.join(root, 'content/overviews', filename), 'utf8'));
-    directory.push('<section class="course-group" id="subject-' + groupIndex + '" role="tabpanel" aria-labelledby="subject-tab-' + groupIndex + '"' + (groupIndex ? ' hidden' : '') + '><h3 class="sr-only">' + escape(title) + '</h3><ul class="course-group-list">' + entries.map(entry => {
+    directory.push('<section class="course-group" id="subject-' + groupIndex + '" role="tabpanel" aria-labelledby="subject-tab-' + groupIndex + '"' + (groupIndex ? ' hidden' : '') + '><h3 class="sr-only">' + escape(title) + '</h3>' + feature(groupIndex) + '<ul class="course-group-list">' + entries.map(entry => {
       const course = records.get(entry.id);
-      return '<li><article class="course-entry"><h4><a class="course-name" href="courses/' + course.id + '/index.html">' + escape(course.title) + '</a></h4><p class="entry-context">' + escape(course.term + ' ' + course.year) + '</p></article></li>';
+      return '<li><article class="course-entry">' + courseIcon(course.id, groupIndex) + '<h4><a class="course-name" href="courses/' + course.id + '/index.html">' + escape(course.title) + '</a></h4><p class="entry-context">' + escape(course.term + ' ' + course.year) + '</p></article></li>';
     }).join('') + '</ul></section>');
   }
   const graphics = await projectFigures(path.join(root, 'site'));
-  const entries = section => catalog.items.filter(item => item.section === section).map(item => '<li><a class="work-list-link" href="' + section + '/' + item.slug + '/index.html">' + (graphics[item.slug] || '') + '<h3>' + escape(item.title) + '</h3><p class="entry-context">' + escape(item.context) + '</p><p>' + escape(item.summary) + '</p><span class="text-link">' + escape(item.readLabel || ('Read ' + (section === 'essays' ? 'essay' : 'project'))) + '</span></a></li>').join('\n');
+  const entries = section => catalog.items.filter(item => item.section === section).map(item => '<li><a class="work-list-link" href="' + section + '/' + item.slug + '/index.html">' + (graphics[item.slug] || writingFigures[item.slug] || '') + '<h3>' + escape(item.title) + '</h3><p class="entry-context">' + escape(item.context) + '</p><p>' + escape(item.summary) + '</p><span class="text-link">' + escape(item.readLabel || ('Read ' + (section === 'essays' ? 'essay' : 'project'))) + '</span></a></li>').join('\n');
   const homePath = path.join(output, 'index.html');
   let home = await readFile(homePath, 'utf8');
   home = home.replace('<!-- BRAND -->', renderBrand('')).replace('<!-- COURSE_ENTRIES -->', '<div class="course-directory">' + directory.join('') + '</div>').replace('<!-- PROJECT_ENTRIES -->', entries('projects')).replace('<!-- ESSAY_ENTRIES -->', entries('essays'));
