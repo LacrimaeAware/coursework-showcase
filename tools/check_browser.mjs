@@ -462,19 +462,37 @@ async function checkSpeech() {
 }
 
 async function checkDisclosures(record, width) {
-  const details = page.locator('.chapter-body details');
-  if (await details.count()) {
-    const first = details.first();
-    await first.locator(':scope > summary').focus();
-    await page.keyboard.press('Enter');
-    assert.equal(await first.getAttribute('open'), '');
-    await page.keyboard.press('Enter');
-    assert.equal(await first.getAttribute('open'), null);
+  // Short, directly linkable study sections keep their inactive details off screen.
+  // Visit every section and exercise each disclosure where a reader can see it.
+  const links = page.locator('.reading-nav a');
+  const steps = await links.count();
+  const total = await page.locator('.chapter-body details').count();
+  let opened = 0;
+  for (let index = 0; index < Math.max(1, steps); index++) {
+    if (steps) {
+      const link = links.nth(index);
+      const hash = await link.getAttribute('href');
+      await link.click();
+      await page.waitForFunction(hash => location.hash === hash &&
+        document.querySelector('.reading-nav [aria-current]')?.hash === hash &&
+        !!document.getElementById(hash.slice(1))?.getClientRects().length, hash);
+      assert.equal(await page.locator('[data-reading]:visible').count(), 1);
+    }
+    const details = page.locator('.chapter-body details:visible');
+    for (const detail of await details.all()) {
+      await detail.locator(':scope > summary').focus();
+      await page.keyboard.press('Enter');
+      assert.equal(await detail.getAttribute('open'), '');
+      await page.keyboard.press('Enter');
+      assert.equal(await detail.getAttribute('open'), null);
+      opened++;
+    }
+    await details.evaluateAll(elements => elements.forEach(detail => { detail.open = true; }));
+    await noOverflow('expanded disclosures, ' + width + 'px ' + record.slug);
+    assert.equal(await page.locator('mjx-merror,[data-mjx-error]').count(), 0);
+    await details.evaluateAll(elements => elements.forEach(detail => { detail.open = false; }));
   }
-  await details.evaluateAll(elements => elements.forEach(detail => { detail.open = true; }));
-  await noOverflow('expanded disclosures, ' + width + 'px ' + record.slug);
-  assert.equal(await page.locator('mjx-merror,[data-mjx-error]').count(), 0);
-  await details.evaluateAll(elements => elements.forEach(detail => { detail.open = false; }));
+  assert.equal(opened, total, 'Every disclosure must be available in a study section: ' + record.slug);
 }
 
 async function checkKeyboard(course) {

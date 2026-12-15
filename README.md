@@ -4,7 +4,15 @@ College projects, notes and essays in mathematics, computing, biology and philos
 
 [View the website](https://lacrimaeaware.github.io/coursework-showcase/)
 
-[![Survey analysis, Bitcoin forecasting and the Koch snowflake](.github/preview.png)](https://lacrimaeaware.github.io/coursework-showcase/#projects)
+[![A Koch snowflake at the fourth refinement with a control to step through the construction](.github/preview.png)](https://lacrimaeaware.github.io/coursework-showcase/)
+
+On the opening page, move the slider through the Koch construction. Each step replaces every edge with four shorter segments.
+
+- [Kickstarter campaigns](https://lacrimaeaware.github.io/coursework-showcase/projects/kickstarter-funding/). Withhold final backer and update counts to see which months still benefit from fitting separate slopes.
+- [Bitcoin returns](https://lacrimaeaware.github.io/coursework-showcase/projects/bitcoin-forecasting/#errors). Switch from direction to absolute error on the same 459 forecast dates.
+- [LacY simulations](https://lacrimaeaware.github.io/coursework-showcase/courses/systems-biology/07-weekly-simulations.html#sampling). Select one of 120 runs to see which expression ranges it visited.
+
+The figures use saved observations. Select a point or use arrow keys to inspect a record. Each study section has its own link. Printing includes the full text.
 
 ## Examples, projects and writing
 

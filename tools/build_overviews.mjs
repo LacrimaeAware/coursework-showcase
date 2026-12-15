@@ -22,7 +22,8 @@ export async function loadOverviews(root) {
 }
 
 export const topicAnchor = index => 'topic-' + (index + 1);
-export const renderSectionNav = (base, active) => '<nav class="section-tabs" aria-label="Sections">' + [['courses', 'Courses'], ['projects', 'Projects'], ['essays', 'Writing']].map(([id, label]) => '<a class="section-tab tab-' + id + '" href="' + base + 'index.html#' + id + '"' + (id === active ? ' aria-current="page"' : '') + '>' + label + '</a>').join('') + '</nav>';
+export const renderBrand = base => '<a class="course-brand" href="' + base + 'index.html"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M16 28C12 25 7 24 2 24V6C7 6 12 7 16 10C20 7 25 6 30 6V24C25 24 20 25 16 28ZM16 10V28"/><path d="M6 12L12 14M6 17L12 19M20 14L26 12M20 19L26 17"/></svg>Coursework</a>';
+export const renderSectionNav = (base, active) => renderBrand(base) + '<nav class="section-tabs" aria-label="Sections">' + [['courses', 'Courses'], ['projects', 'Projects'], ['essays', 'Writing']].map(([id, label]) => '<a class="section-tab tab-' + id + '" href="' + base + 'index.html#' + id + '"' + (id === active ? ' aria-current="page"' : '') + '>' + label + '</a>').join('') + '</nav>';
 export const renderOverview = (overview, catalog) => '<section class="course-overview" aria-labelledby="overview-title"><h2 id="overview-title">Contents</h2><ol class="course-topics">' + overview.topics.map((topic, index) => {
   const examples = (topic.examples || []).map(example => '<a data-example href="' + escape(example.slug) + '.html">' + escape(example.label) + '</a>');
   const projects = (topic.projects || []).map(slug => {

@@ -1,7 +1,7 @@
 <p class="section-intro">The final histogram contains 12,120 readings from 120 simulated paths. <a href="#sampling">How much would treating every reading as independent understate the uncertainty?</a></p>
 <p>Jump to the <a href="#week-november-16">enzyme maps and LacY trajectories</a>, the <a href="#week-november-23">equilibrium S-curve</a>, or the <a href="#week-november-30">final histogram</a>.</p>
 
-<section aria-labelledby="september-november-examples">
+<section data-reading="Early work" aria-labelledby="september-november-examples">
   <h2 id="september-november-examples">September to early November</h2>
   <ul>
     <li><strong>Early September.</strong> The <a href="01-enzyme-kinetics.html">enzyme kinetics tutorial</a> connects reaction rates, enzyme conservation and saturation.</li>
@@ -14,7 +14,7 @@
   </ul>
 </section>
 
-<section aria-labelledby="week-november-16">
+<section data-reading="Enzymes & LacY" aria-labelledby="week-november-16">
   <h2 id="week-november-16">November 16–20 · Enzyme maps and LacY trajectories</h2>
   <h3>When the observation window changes</h3>
   <p>The November 16 revision builds on the November 13 example. For each starting enzyme and substrate pair, run the model 100 times, pool the recorded product values from reactions within half a time unit of each target time, and divide their sample standard deviation by their mean. The November 9 snapshot exercise gives one held value per run at a shared time. The event-window map gives more weight to runs with more events in that window.</p>
@@ -30,7 +30,7 @@
   </div>
 </section>
 
-<section aria-labelledby="week-november-23">
+<section data-reading="Steady states" aria-labelledby="week-november-23">
   <h2 id="week-november-23">November 23 · Steady states from a cubic</h2>
   <p>Set both rates to zero and use \(x=\beta y\), where \(x\) is internal TMG and \(y\) is LacY. The steady-state equation is \(\beta^2 y^2(y-\alpha)+\rho y-\alpha=0\). Choose a LacY level, solve for \(\beta^2\), and convert the uptake parameter \(\beta\) to external TMG. This traces the unstable middle branch as well as the two stable branches.</p>
   <figure>
@@ -44,14 +44,18 @@
   </div>
 </section>
 
-<section aria-labelledby="week-november-30">
+<section data-reading="Histograms" aria-labelledby="week-november-30">
   <h2 id="week-november-30">November 30 to December 4 · LacY histograms</h2>
   <p>Follow 120 independent runs at fixed external TMG of 2.5 µM and repression factor \(\rho=70\). Each snapshot histogram counts one LacY value held at the same clock time from every run. The late-window histogram pools the 101 equally spaced readings per run from time 500 through 600 and reports percentages. Readings from the same run are correlated.</p>
   <figure>
     <a href="../../assets/systems-biology/lac-histogram-late.png" target="_blank" rel="noreferrer" aria-label="Open the full-size late-window LacY histogram"><img src="../../assets/systems-biology/lac-histogram-late.png" width="1920" height="1440" alt="Late-window LacY histogram in ten-unit bins with a group near zero and a separate group at high expression. The vertical axis is percentage of readings."></a>
     <figcaption>Equal-clock LacY readings from times 500–600. The low and high groups reflect how the runs spend time under these model settings. A histogram alone cannot tell us whether individual paths visited both groups. <a href="../../assets/systems-biology/lac-histogram-late.png" target="_blank" rel="noreferrer">Open full-size LacY histogram</a></figcaption>
   </figure>
-  <h3 id="sampling">Did the same runs visit both groups?</h3>
+</section>
+<section data-reading="Sampling" aria-labelledby="sampling">
+  <h2 id="sampling">Did the same runs visit both groups?</h2>
+  <p>Each simulation produced 101 readings of the LacY protein between times 500 and 600. Compare how often each path reached the low and high ranges.</p>
+  <div data-demo="sampling" hidden></div>
   <p>In the Python results, 38 of 120 paths had at least one reading below 10 and another at or above 60. Of the remaining paths, 28 reached only the lower of these two ranges and 54 reached only the upper one. These counts describe sampled values during the late window. They cannot tell us how many times a path crossed between the groups.</p>
   <p>There were 4,205 below 10 out of 12,120 readings, or 34.7%. Averaging the 120 paths’ individual percentages gives the same estimate because each contributed 101 readings. The choice of unit changes the standard error.</p>
   <table class="numerical">

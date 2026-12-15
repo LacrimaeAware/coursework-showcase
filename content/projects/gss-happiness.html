@@ -1,4 +1,4 @@
-<h2>Who did the happiness model miss?</h2>
+<h2 id="classification" data-reading="Predictions">Who did the happiness model miss?</h2>
 <p>Our group fit a logistic regression to responses from the 2024 General Social Survey (GSS). It classified 81.47% correctly. Always choosing the more common answer would have scored 80.91% on the same 723 respondents.</p>
 <figure class="direction-chart">
   <div class="score-row"><span>Pretty or very happy</span><strong>571 of 585</strong></div>
@@ -9,7 +9,7 @@
 </figure>
 <p>Compared with always choosing the majority answer, the model correctly identified 18 people in the smaller group but missed 14 in the larger one. The net gain was <strong>four correct classifications</strong>. The model still missed 120 of the 138 people who said they were “not too happy.”</p>
 
-<h2>Happiness responses and complete cases</h2>
+<h2 id="sample" data-reading="Sample">Happiness responses and complete cases</h2>
 <p>The 2024 GSS data contain \(3{,}986\) respondents, of whom \(3{,}954\) have a valid happiness response. The response is reversed to a scale from \(1\), “not too happy,” to \(3\), “very happy.” The binary response groups “pretty happy” and “very happy” together.</p>
 <figure>
   <a href="../../assets/gss-happiness/happiness-distribution.png" target="_blank" rel="noreferrer" aria-label="Open the full-size happiness distribution"><img src="../../assets/gss-happiness/happiness-distribution.png" width="1536" height="672" alt="Happiness responses: 854 not too happy, 2303 pretty happy, and 797 very happy. Pretty happy is the largest group."></a>
@@ -17,7 +17,7 @@
 </figure>
 <p>Missing values reduce the final modeling sample to \(723\) respondents with all selected variables observed. That leaves only 18.3% of those who answered the happiness question. Both final regressions are unweighted. If the omitted respondents differ systematically, the associations in this subset may differ from those in the full survey.</p>
 
-<h2>Which measures tracked reported happiness?</h2>
+<h2 id="measures" data-reading="Measures">Which measures tracked reported happiness?</h2>
 <p>The linear model uses the three-level happiness score. Its adjusted \(R^2\) is \(0.1434\). A slope gives the fitted difference in that score for a one-step increase in a predictor, holding the other model variables fixed.</p>
 <p>The logistic model uses the binary response. An odds ratio multiplies the modeled odds of reporting “pretty happy” or “very happy” for the same one-step increase. Health and satisfaction are recoded so that higher values mean better ratings.</p>
 <table>
@@ -31,14 +31,14 @@
 </table>
 <p>Financial and job satisfaction have positive associations with happiness in both models. Self-rated health has a positive slope in the linear model. Its logistic interval includes an odds ratio of \(1\).</p>
 
-<h2>Marital status and the binary response</h2>
+<h2 id="marriage" data-reading="Marital status">Marital status and the binary response</h2>
 <p>A separate descriptive comparison uses the \(3{,}940\) respondents with valid happiness and marital-status responses. The “pretty happy” or “very happy” share is \(87.3\%\) among married respondents and \(63.0\%\) among separated respondents. Cramér's \(V=0.19\) summarizes the strength of this categorical association.</p>
 <figure>
   <a href="../../assets/gss-happiness/happiness-by-marital-status.png" target="_blank" rel="noreferrer" aria-label="Open the full-size marital-status comparison"><img src="../../assets/gss-happiness/happiness-by-marital-status.png" width="1536" height="864" alt="Shares reporting pretty or very happy: married 87.3 percent, widowed 75.9, divorced 73.6, separated 63.0, and never married 71.4."></a>
   <figcaption>Descriptive proportions for respondents with both responses observed. <a href="../../assets/gss-happiness/happiness-by-marital-status.png" target="_blank" rel="noreferrer">Open full-size comparison</a></figcaption>
 </figure>
 
-<h2>Ranking probabilities and choosing a threshold</h2>
+<h2 id="threshold" data-reading="Thresholds">Ranking probabilities and choosing a threshold</h2>
 <p>The fitted model’s area under the ROC curve was 0.741. That score describes how often a person in the higher happiness group received a higher fitted probability than someone in the lower group, counting ties as half. Classification at 0.5 asks a different question. Two people can be ranked in the right order yet both end up above the threshold.</p>
 <p>To assess generalization, we would need to choose a threshold without using the evaluation sample, then report both groups’ error rates on new respondents.</p>
 

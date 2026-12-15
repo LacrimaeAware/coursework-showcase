@@ -1,5 +1,6 @@
-<h2>Why did a forecast of zero beat the network?</h2>
+<h2 id="errors" data-reading="Experiment">Why did a forecast of zero beat the network?</h2>
 <p>Predicting no change gave the smallest average absolute error on 459 seven-day Bitcoin forecasts. The closest challenger, a temporal convolutional network (TCN), got the direction right on 243 dates. It did so mostly by predicting a rise.</p>
+<div data-demo="forecasts" hidden></div>
 <figure class="direction-chart">
   <div class="score-row"><span>Rises identified</span><strong>226 of 233</strong></div>
   <div class="score-track" aria-hidden="true"><span style="width:96.996%"></span></div>
@@ -9,7 +10,7 @@
 </figure>
 <p>On 21 dates the TCN predicted the right direction but more than twice the actual move. For instance, if the log return is 0.01, a forecast of 0.03 is twice as far from the outcome as zero. That leaves <strong>222 dates</strong> on which the TCN beat zero in absolute error.</p>
 
-<h2 id="errors">How large were the misses?</h2>
+<h2 id="mae" data-reading="Average error">How large were the misses?</h2>
 <table class="numerical">
   <caption>Seven-day forecast errors on the same 459 dates</caption>
   <thead><tr><th scope="col">Model</th><th scope="col">Return MAE</th></tr></thead>
@@ -34,14 +35,14 @@
   </div>
 </details>
 
-<h2>Does the starting weekday matter?</h2>
+<h2 id="weekday" data-reading="Weekday">Does the starting weekday matter?</h2>
 <p>Consecutive seven-day forecasts share six days of price changes. To check how much the result depended on overlapping returns, we regrouped the saved test forecasts by weekday. Each schedule contains 65 or 66 consecutive weeks with no overlap between returns.</p>
 <figure>
   <a href="../../assets/bitcoin-forecasting/weekly-differences.svg" target="_blank" rel="noreferrer" aria-label="Open weekly forecast errors"><img src="../../assets/bitcoin-forecasting/weekly-differences.svg" width="660" height="428" alt="The TCN had higher absolute error on six schedules. Thursday was the only exception, with a difference of minus 0.000030."></a>
   <figcaption>Positive differences favor the zero-return forecast. Each bar compares the TCN and the baseline on the same dates. <a href="../../assets/bitcoin-forecasting/weekly-differences.svg" target="_blank" rel="noreferrer">Open full-size figure</a></figcaption>
 </figure>
 <p>Predicting no change had the lowest MAE on six of the seven schedules. Thursday was a near tie, with 0.045023 for the TCN and 0.045053 for the baseline. The schedules reuse the same market history, so they provide a sensitivity check on the original comparison.</p>
-<h2>How much does the gap vary?</h2>
+<h2 id="uncertainty" data-reading="Resampling & data">How much does the gap vary?</h2>
 <p>Resampling the errors in 14-day blocks gave a range of <strong>−0.00120 to +0.00352</strong> for the middle 95% of the average differences. The range includes zero. The baseline won on this history, but the margin was small enough to change sign in resampled histories.</p>
 <details class="technical">
   <summary>Repeat the paired comparison and check other block lengths</summary>
