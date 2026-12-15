@@ -1,0 +1,65 @@
+<h2>Does the funding goal matter more in some categories?</h2>
+<p>Our group studied 4,305 Kickstarter campaigns launched in 2023 by U.S. creators. After adjustment, higher goals went with more money raised but lower odds of reaching the goal.</p>
+<p>A follow-up compared one slope for all five categories with a separate slope for each. Both models used 2022 data for fitting. We measured root mean squared error (RMSE) on 2023 campaigns.</p>
+<table class="numerical">
+  <caption>Error in estimated log funding on 4,305 campaigns. Lower is better.</caption>
+  <thead><tr><th scope="col">Final totals included</th><th scope="col">One slope</th><th scope="col">Five slopes</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Backers and updates</th><td>0.6837</td><td><strong>0.6753</strong></td></tr>
+    <tr><th scope="row">Neither</th><td><strong>1.1471</strong></td><td>1.1482</td></tr>
+  </tbody>
+</table>
+<p>Five slopes reduced error by 1.2% with final backer and update counts. <strong>That advantage disappeared without the final counts.</strong> Five slopes came closer on 2,279 campaigns with the counts and 1,942 without them. These are retrospective comparisons. A creator deciding on a goal cannot know the final counts.</p>
+<p><a href="#year-test">Compare months and categories</a> or <a href="#reproduce">get the R analysis and tables</a>.</p>
+
+<h2>What changes when the goal doubles?</h2>
+<p>We modeled the amount raised as \(\ln(1+\text{dollars raised})\). The goal enters the regression as \(\log_2(\text{goal})\), so a one-unit increase represents a doubling, for example from $5,000 to $10,000. Both funding models in the original group project adjusted for category, duration, rewards, video, creator history, final backer count and updates.</p>
+
+<p>In the original 2023 analysis, four interaction terms let the slope vary by category. For otherwise similar campaigns, doubling the goal corresponded to a 0.140 increase in fitted mean log funding in Creative Arts and a 0.259 increase in Media &amp; Entertainment.</p>
+<figure>
+  <a href="../../assets/kickstarter-funding/goal-slopes.svg" target="_blank" rel="noreferrer" aria-label="Open the full-size goal slope comparison"><img src="../../assets/kickstarter-funding/goal-slopes.svg" width="660" height="408" alt="Change in mean log funding per goal doubling. Media and Entertainment 0.259, Design 0.213, Literature and Journalism 0.192, Food 0.145 and Creative Arts 0.140."></a>
+  <figcaption>Estimated change in mean log funding for a doubling of the goal, holding other predictors fixed. <a href="../../assets/kickstarter-funding/goal-slopes.svg" target="_blank" rel="noreferrer">Open full-size figure</a></figcaption>
+</figure>
+<p>The incremental F-test gave evidence against equal slopes, \(F(4,4288)=28.75\), \(p&lt;0.001\). The gain in overall fit was small. Adjusted \(R^2\) rose from 0.7883 to 0.7936.</p>
+
+<h2>Reaching the goal</h2>
+<p>Of the 4,305 campaigns, 3,538 met or exceeded their targets. A separate logistic regression used the same predictors as the common-slope model. At twice the goal, the estimated odds of reaching it were about 71% lower, holding other predictors fixed. The threshold for success rises with the goal itself.</p>
+<p>The association cannot tell us what would happen if a creator changed a campaign’s goal.</p>
+
+<h2>Follow-up check on held-out campaigns</h2>
+<p>The presentation used all 4,305 campaigns. For a separate check we refit the models using about 75% of each outcome group in the original 2023 split. Both models used the final backer and update totals.</p>
+<table>
+  <caption>Log-funding RMSE on the remaining 1,077 campaigns</caption>
+  <thead><tr><th scope="col">Goal slope</th><th scope="col">RMSE</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">One common slope</th><td>0.6885</td></tr>
+    <tr><th scope="row">Five category slopes</th><td>0.6817</td></tr>
+  </tbody>
+</table>
+<p>Allowing slopes to vary reduced error by about 1% on this split. The split came from the same year as the original analysis.</p>
+
+<h2 id="year-test">What carried over from 2022 to 2023?</h2>
+<p>For this follow-up, the models used 3,486 campaigns by U.S. creators that started and ended in 2022. Another 180 were still running at the start of 2023, so their outcomes were excluded from training. The same fitted models were then tested on the sample of 4,305 launches in 2023.</p>
+<p>The largest shift came from knowing the final backer count. Adding it alone to the common-slope model reduced error from 1.1471 to 0.6834. Adding only the update count reduced it to 1.0900.</p>
+<figure>
+  <a href="../../assets/kickstarter-funding/monthly-slopes.svg" target="_blank" rel="noreferrer" aria-label="Open monthly comparison"><img src="../../assets/kickstarter-funding/monthly-slopes.svg" width="780" height="542" alt="Five slopes reduced monthly RMSE in eleven of twelve months with final counts and in five months without them."></a>
+  <figcaption>Each point shows the one-slope RMSE minus the five-slope RMSE. Five slopes helped in 11 of 12 launch months with final counts, and in 5 without them. The months share the same fitted models.</figcaption>
+</figure>
+<p>Holding the backer count fixed compares campaigns with the same number of contributors. Omitting it allows that number to vary with the goal. The 2023 sample had already informed the original analysis, so this is a retrospective check. Even without final counts, some fields have uncertain recording dates and dollar amounts use end-date exchange rates.</p>
+
+<details class="technical">
+  <summary>Which categories accounted for the gain?</summary>
+  <div class="technical-content">
+    <p>With the final counts included, Creative Arts and Media &amp; Entertainment together accounted for 71% of the sample and 95% of the reduction in total squared error. The other three categories each improved slightly.</p>
+    <p>Without those counts, only Literature &amp; Journalism had lower RMSE with five slopes. The metric matters. In Design, the five-slope model came closer on 288 of 488 campaigns, yet its RMSE rose from 1.3067 to 1.3083. The larger errors on the remaining campaigns outweighed the smaller gains.</p>
+    <a href="../../assets/kickstarter-funding/category-comparison.csv" download>Category errors and campaign counts (CSV)</a>
+  </div>
+</details>
+
+<h3>Did the extra slopes help estimate success?</h3>
+<p>The year comparison also scored the logistic models. Each estimated probability of reaching the goal is compared with the observed outcome, zero or one. The Brier score averages the squared differences, so lower scores are better. With final counts, allowing five slopes changed this score from 0.06084 to 0.06102. The small gain in estimating dollar amounts on the log scale did not carry over to goal attainment.</p>
+
+<h2 id="reproduce">Reproduce the comparisons</h2>
+<p>Download the global CSV from <a href="https://doi.org/10.17632/9r6v4hsc8x.1">Reward-Based Crowdfunding Data, version 1</a> on Mendeley Data, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Save the script beside it and run <code>Rscript funding.R crowdfunding_world_data.csv .</code> in that directory. The final dot writes the annual, monthly and category tables to the current folder.</p>
+<p class="source-links"><a href="../../assets/kickstarter-funding/funding.R" download>Analysis (R)</a><a href="../../assets/kickstarter-funding/year-comparison.csv" download>Annual results (CSV)</a><a href="../../assets/kickstarter-funding/monthly-rmse.csv" download>Monthly errors (CSV)</a></p>
+<p class="analysis-note">The group presented the full-sample models. The split, year and category checks are follow-up analyses prepared with AI assistance.</p>

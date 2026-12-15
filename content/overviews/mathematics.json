@@ -462,9 +462,12 @@
       },
       {
         "title": "Categorical predictors and interactions",
-        "description": "Indicator variables encode categories as model terms. Interactions allow one predictor's slope to depend on another predictor or group, requiring separate equations and conditional interpretations."
+        "description": "Indicator variables encode categories as model terms. Interactions allow one predictor's slope to depend on another predictor or group, requiring separate equations and conditional interpretations.",
+        "projects": [
+          "kickstarter-funding"
+        ]
       }
     ],
-    "sourceNote": "Saved instructor study guides, slide and Homework 1–7 records, and R labs; Fox, Applied Regression Analysis and Generalized Linear Models, third edition. The later project also requires logistic regression."
+    "sourceNote": "Saved instructor study guides, slide and Homework 1–7 records, and R labs; Fox, Applied Regression Analysis and Generalized Linear Models, third edition. The group final project compares funding and goal attainment on Kickstarter."
   }
 ]

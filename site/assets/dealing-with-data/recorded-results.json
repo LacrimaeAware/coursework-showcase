@@ -117,7 +117,7 @@
       "adjusted_newspaper_slope": 0.006644175,
       "adjusted_newspaper_p": 0.6563393,
       "adjusted_radio_slope": 0.199044594,
-      "adjusted_r_squared": 0.3327
+      "two_predictor_r_squared": 0.3327
     }
   },
   "hw7_scope": "Preserved code adds TV and reconstructs fitted values, residuals, sums of squares, R squared and F tests. No unrecorded HW7 fit statistics are presented as historical output.",

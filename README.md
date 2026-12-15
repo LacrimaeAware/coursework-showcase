@@ -12,13 +12,14 @@ College projects, notes and essays in mathematics, computing, biology and philos
 | --- | --- |
 | [Deep Learning](https://lacrimaeaware.github.io/coursework-showcase/courses/deep-learning/) | Classifiers, backpropagation, convolution, image regression, segmentation, detection and airline forecasting |
 | [Dealing with Data II](https://lacrimaeaware.github.io/coursework-showcase/courses/dealing-with-data/) | R summaries, ANOVA, regression and predictor adjustment |
-| [Systems biology](https://lacrimaeaware.github.io/coursework-showcase/courses/systems-biology/) | Enzyme kinetics, inhibition, lac feedback, basins, reaction events and product variability. [Explore the weekly simulations](https://lacrimaeaware.github.io/systems-biology-explorer/) |
+| [Systems biology](https://lacrimaeaware.github.io/coursework-showcase/courses/systems-biology/) | [Simulations by week](https://lacrimaeaware.github.io/coursework-showcase/courses/systems-biology/07-weekly-simulations.html), with figures and scripts for enzyme kinetics, stochastic trajectories, lac equilibria and LacY histograms. [Explore the simulations](https://lacrimaeaware.github.io/systems-biology-explorer/) |
 | [Number Theory](https://lacrimaeaware.github.io/coursework-showcase/courses/number-theory/) | Proof, induction, division, congruences, arithmetic functions and quadratic residues |
 | [Calculus III](https://lacrimaeaware.github.io/coursework-showcase/courses/calculus-3/) | Vectors, arc length, curvature, motion and partial derivatives |
 | [Programming Concepts](https://lacrimaeaware.github.io/coursework-showcase/courses/programming-concepts/) | Python programs using loops, functions, files, dictionaries, inheritance and SQLite |
 | [Java Programming I](https://lacrimaeaware.github.io/coursework-showcase/courses/java/) | Methods, arrays, composition, validation and file output |
+| [Kickstarter funding](https://lacrimaeaware.github.io/coursework-showcase/projects/kickstarter-funding/) | Linear Models group project comparing funding and goal attainment across five categories |
 | [GSS happiness](https://lacrimaeaware.github.io/coursework-showcase/projects/gss-happiness/) | Group project using linear and logistic regression to examine reported happiness |
-| [Bitcoin forecasting](https://lacrimaeaware.github.io/coursework-showcase/projects/bitcoin-forecasting/) | Seven-day return forecasts compared with a zero-return baseline |
+| [Bitcoin forecasting](https://lacrimaeaware.github.io/coursework-showcase/projects/bitcoin-forecasting/) | Direction counts, seven-day return errors and block resampling against a zero-return baseline |
 | [Koch snowflake](https://lacrimaeaware.github.io/coursework-showcase/projects/koch-snowflake/) | Seminar presentation on perimeter, area, geometric series and fractal dimension |
 | [Limited Terms for Limitless Concepts](https://lacrimaeaware.github.io/coursework-showcase/essays/eastern-philosophy/) | Eastern Philosophy essay about language and duality |
 | [A Fool’s Guide to Tightrope Walking](https://lacrimaeaware.github.io/coursework-showcase/essays/holism-speech/) | Speech about holism and balance |
@@ -55,6 +56,7 @@ Browser screenshots and the report go in ignored `tmp/browser-expanded/`.
 The simulation Python scripts use NumPy, SciPy, and Matplotlib. Keep
 `compare_enzyme_ode.py` beside `gillespie_demo.py`, and `MM_Heatmap.py` beside
 `MM_Surface.py`, when downloading or running them.
+The Bitcoin follow-up uses NumPy. Run the [forecast check](site/assets/bitcoin-forecasting/forecast_check.py) beside the [paired errors](site/assets/bitcoin-forecasting/forecast-errors.csv) to reproduce its comparisons without retraining models. The [per-run check](site/assets/systems-biology/reading_check.py) works the same way with the [late counts](site/assets/systems-biology/late-readings.csv). The [Kickstarter R analysis](site/assets/kickstarter-funding/funding.R) uses the global file from [Reward-Based Crowdfunding Data, version 1](https://doi.org/10.17632/9r6v4hsc8x.1).
 The GSS R script requires prepared analysis data. Java examples were run with
 OpenJDK 24.0.2. Python foundation programs use Python 3 and the standard library;
 keep the bundle's file layout when running them.

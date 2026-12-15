@@ -22,10 +22,12 @@
   \beta=0.123T^{0.6},\quad T=10.
   \]
   <p>Each grid point supplies a separate initial condition. The solver advances that trajectory, then compares its final position and remaining rate of change with the stable states. Black marks the lower destination and red the upper destination; gray is reserved for runs that remain unresolved within the integration limits.</p>
-  <p>On the saved grid, \(X(0)\) and \(Y(0)\) each range from \(0\) to \(10\). There are \(1040\) low-state destinations and \(1561\) high-state destinations. The finer samples follow the transition between those two groups.</p>
+  <p>On the saved grid, \(X(0)\) and \(Y(0)\) each range from \(0\) to \(10\). There are \(1040\) low-state destinations and \(1561\) high-state destinations. These counts reflect the chosen grid. They give no estimate of how often either state occurs in a population.</p>
   <p>The low equilibrium is approximately \((0.324,0.661)\), the intermediate equilibrium \((3.341,6.823)\), and the high equilibrium \((45.303,92.516)\). Initial points in the displayed square can therefore evolve to a stable state beyond its plotted extent. The intermediate equilibrium is a saddle: deviations in one direction grow while deviations along another direction decay.</p>
 </section>
 <section aria-labelledby="basin-code">
-  <h2 id="basin-code">Grid computation and numerical results</h2>
+  <h2 id="basin-code">Where does the outcome change?</h2>
+  <p>With \(Y(0)=0\), starting at \(X(0)=5.7\) led to the low state. Raising that starting value to \(5.8\) led to the high state. With \(Y(0)=10\), the transition fell between \(2.1\) and \(2.2\).</p>
+  <p>Seven of the 2,601 trajectories needed more than 50 time units to satisfy the convergence criteria. Two numerical solvers, DOP853 and Radau, agreed on the destination at all 411 points checked near the boundary. The grid brackets the transition without locating it exactly.</p>
   <p><a href="../../assets/systems-biology/lac_basins.py" download>Download the Python grid calculation</a> and inspect the <a href="../../assets/systems-biology/lac-simulation-results.json">saved numerical results</a>. The script uses NumPy, SciPy and Matplotlib. It stores destination labels in a matrix and adds boundary samples checked with a second integration method.</p>
 </section>

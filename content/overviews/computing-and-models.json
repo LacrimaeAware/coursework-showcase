@@ -186,6 +186,16 @@
             "label": "Variability comparison"
           }
         ]
+      },
+      {
+        "title": "Simulations by week",
+        "description": "The fall experiments follow enzyme reactions, the lac feedback loop and the distribution of LacY levels across simulated cells.",
+        "examples": [
+          {
+            "slug": "07-weekly-simulations",
+            "label": "Weekly figures and scripts"
+          }
+        ]
       }
     ],
     "sourceNote": "Fall 2026 tutorial notes and preserved enzyme, lac-feedback, basin and stochastic-comparison exercises."

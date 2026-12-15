@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="542" viewBox="0 0 780 542" role="img" aria-labelledby="headline desc">
+<title id="headline">Does fitting separate slopes reduce log-funding error?</title>
+<desc id="desc">On 2023 launches, five slopes reduce RMSE in eleven months with final counts and five without. Positive values favor separate slopes.</desc>
+<rect width="780" height="542" rx="16" fill="#f4f7f6"/>
+<g font-family="Arial,sans-serif" fill="#173b44" font-size="22">
+<text x="30" y="38" font-weight="700" font-size="28" text-anchor="start">Change in RMSE by launch month</text>
+<text x="30" y="70" font-weight="400" font-size="21" text-anchor="start">← One slope fits better</text>
+<text x="747" y="70" font-weight="400" font-size="21" text-anchor="end">Five slopes fit better →</text>
+<text x="240" y="112" font-weight="700" font-size="23" text-anchor="middle">With final counts</text>
+<text x="120" y="144" font-weight="400" font-size="19" text-anchor="middle">−0.015</text>
+<path d="M120 154 V510" stroke="#ccd9d8" stroke-width="1.5"/>
+<text x="240" y="144" font-weight="400" font-size="19" text-anchor="middle">0</text>
+<path d="M240 154 V510" stroke="#455e65" stroke-width="1.5"/>
+<text x="360" y="144" font-weight="400" font-size="19" text-anchor="middle">+0.015</text>
+<path d="M360 154 V510" stroke="#ccd9d8" stroke-width="1.5"/>
+<text x="30" y="176" font-weight="400" font-size="22" text-anchor="start">Jan</text>
+<path d="M240 169 H291.604" stroke="#006e63" stroke-width="5"/><circle cx="291.604" cy="169" r="5" fill="#006e63"/>
+<text x="30" y="206" font-weight="400" font-size="22" text-anchor="start">Feb</text>
+<path d="M240 199 H368.028" stroke="#006e63" stroke-width="5"/><circle cx="368.028" cy="199" r="5" fill="#006e63"/>
+<text x="30" y="236" font-weight="400" font-size="22" text-anchor="start">Mar</text>
+<path d="M240 229 H351.887" stroke="#006e63" stroke-width="5"/><circle cx="351.887" cy="229" r="5" fill="#006e63"/>
+<text x="30" y="266" font-weight="400" font-size="22" text-anchor="start">Apr</text>
+<path d="M240 259 H238.988" stroke="#ab4b25" stroke-width="5"/><circle cx="238.988" cy="259" r="5" fill="#ab4b25"/>
+<text x="30" y="296" font-weight="400" font-size="22" text-anchor="start">May</text>
+<path d="M240 289 H316.887" stroke="#006e63" stroke-width="5"/><circle cx="316.887" cy="289" r="5" fill="#006e63"/>
+<text x="30" y="326" font-weight="400" font-size="22" text-anchor="start">Jun</text>
+<path d="M240 319 H276.052" stroke="#006e63" stroke-width="5"/><circle cx="276.052" cy="319" r="5" fill="#006e63"/>
+<text x="30" y="356" font-weight="400" font-size="22" text-anchor="start">Jul</text>
+<path d="M240 349 H324.985" stroke="#006e63" stroke-width="5"/><circle cx="324.985" cy="349" r="5" fill="#006e63"/>
+<text x="30" y="386" font-weight="400" font-size="22" text-anchor="start">Aug</text>
+<path d="M240 379 H277.622" stroke="#006e63" stroke-width="5"/><circle cx="277.622" cy="379" r="5" fill="#006e63"/>
+<text x="30" y="416" font-weight="400" font-size="22" text-anchor="start">Sep</text>
+<path d="M240 409 H313.552" stroke="#006e63" stroke-width="5"/><circle cx="313.552" cy="409" r="5" fill="#006e63"/>
+<text x="30" y="446" font-weight="400" font-size="22" text-anchor="start">Oct</text>
+<path d="M240 439 H268.633" stroke="#006e63" stroke-width="5"/><circle cx="268.633" cy="439" r="5" fill="#006e63"/>
+<text x="30" y="476" font-weight="400" font-size="22" text-anchor="start">Nov</text>
+<path d="M240 469 H350.182" stroke="#006e63" stroke-width="5"/><circle cx="350.182" cy="469" r="5" fill="#006e63"/>
+<text x="30" y="506" font-weight="400" font-size="22" text-anchor="start">Dec</text>
+<path d="M240 499 H308.931" stroke="#006e63" stroke-width="5"/><circle cx="308.931" cy="499" r="5" fill="#006e63"/>
+<text x="590" y="112" font-weight="700" font-size="23" text-anchor="middle">Without final counts</text>
+<text x="470" y="144" font-weight="400" font-size="19" text-anchor="middle">−0.015</text>
+<path d="M470 154 V510" stroke="#ccd9d8" stroke-width="1.5"/>
+<text x="590" y="144" font-weight="400" font-size="19" text-anchor="middle">0</text>
+<path d="M590 154 V510" stroke="#455e65" stroke-width="1.5"/>
+<text x="710" y="144" font-weight="400" font-size="19" text-anchor="middle">+0.015</text>
+<path d="M710 154 V510" stroke="#ccd9d8" stroke-width="1.5"/>
+<path d="M590 169 H674.068" stroke="#006e63" stroke-width="5"/><circle cx="674.068" cy="169" r="5" fill="#006e63"/>
+<path d="M590 199 H537.468" stroke="#ab4b25" stroke-width="5"/><circle cx="537.468" cy="199" r="5" fill="#ab4b25"/>
+<path d="M590 229 H583.664" stroke="#ab4b25" stroke-width="5"/><circle cx="583.664" cy="229" r="5" fill="#ab4b25"/>
+<path d="M590 259 H589.227" stroke="#ab4b25" stroke-width="5"/><circle cx="589.227" cy="259" r="5" fill="#ab4b25"/>
+<path d="M590 289 H593.720" stroke="#006e63" stroke-width="5"/><circle cx="593.720" cy="289" r="5" fill="#006e63"/>
+<path d="M590 319 H656.694" stroke="#006e63" stroke-width="5"/><circle cx="656.694" cy="319" r="5" fill="#006e63"/>
+<path d="M590 349 H474.995" stroke="#ab4b25" stroke-width="5"/><circle cx="474.995" cy="349" r="5" fill="#ab4b25"/>
+<path d="M590 379 H586.308" stroke="#ab4b25" stroke-width="5"/><circle cx="586.308" cy="379" r="5" fill="#ab4b25"/>
+<path d="M590 409 H591.910" stroke="#006e63" stroke-width="5"/><circle cx="591.910" cy="409" r="5" fill="#006e63"/>
+<path d="M590 439 H616.605" stroke="#006e63" stroke-width="5"/><circle cx="616.605" cy="439" r="5" fill="#006e63"/>
+<path d="M590 469 H483.990" stroke="#ab4b25" stroke-width="5"/><circle cx="483.990" cy="469" r="5" fill="#ab4b25"/>
+<path d="M590 499 H570.023" stroke="#ab4b25" stroke-width="5"/><circle cx="570.023" cy="499" r="5" fill="#ab4b25"/>
+</g></svg>

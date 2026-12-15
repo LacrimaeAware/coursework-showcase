@@ -1,6 +1,13 @@
-<h2>Structural, behavioral and perception-based predictors</h2>
-<p>The group project asks whether reported happiness is more closely associated with structural factors, behavior, or perceptions of life. It uses the 2024 General Social Survey (GSS) and compares descriptive patterns, multiple linear regression, a marital-status contingency table, and logistic regression.</p>
-<p>Structural variables include age, education, income and marital status. Behavioral variables include attendance, television hours and other activities. Perception variables include self-rated health, job satisfaction and financial satisfaction.</p>
+<h2>Who did the happiness model miss?</h2>
+<p>Our group fit a logistic regression to responses from the 2024 General Social Survey (GSS). It classified 81.47% correctly. Always choosing the more common answer would have scored 80.91% on the same 723 respondents.</p>
+<figure class="direction-chart">
+  <div class="score-row"><span>Pretty or very happy</span><strong>571 of 585</strong></div>
+  <div class="score-track" aria-hidden="true"><span style="width:97.607%"></span></div>
+  <div class="score-row"><span>Not too happy</span><strong>18 of 138</strong></div>
+  <div class="score-track" aria-hidden="true"><span style="width:13.043%"></span></div>
+  <figcaption>Correct classifications within each response group at a probability threshold of 0.5. The same 723 responses were used to fit and score the model.</figcaption>
+</figure>
+<p>Compared with always choosing the majority answer, the model correctly identified 18 people in the smaller group but missed 14 in the larger one. The net gain was <strong>four correct classifications</strong>. The model still missed 120 of the 138 people who said they were “not too happy.”</p>
 
 <h2>Happiness responses and complete cases</h2>
 <p>The 2024 GSS data contain \(3{,}986\) respondents, of whom \(3{,}954\) have a valid happiness response. The response is reversed to a scale from \(1\), “not too happy,” to \(3\), “very happy.” The binary response groups “pretty happy” and “very happy” together.</p>
@@ -8,9 +15,9 @@
   <a href="../../assets/gss-happiness/happiness-distribution.png" target="_blank" rel="noreferrer" aria-label="Open the full-size happiness distribution"><img src="../../assets/gss-happiness/happiness-distribution.png" width="1536" height="672" alt="Happiness responses: 854 not too happy, 2303 pretty happy, and 797 very happy. Pretty happy is the largest group."></a>
   <figcaption>Valid happiness responses in the supplied 2024 GSS file. <a href="../../assets/gss-happiness/happiness-distribution.png" target="_blank" rel="noreferrer">Open full-size distribution</a></figcaption>
 </figure>
-<p>Missing values reduce the final modeling sample to \(723\) respondents with all selected variables observed. Both final regressions are unweighted. Their estimates describe this complete-case subset of one survey wave.</p>
+<p>Missing values reduce the final modeling sample to \(723\) respondents with all selected variables observed. That leaves only 18.3% of those who answered the happiness question. Both final regressions are unweighted. If the omitted respondents differ systematically, the associations in this subset may differ from those in the full survey.</p>
 
-<h2>Linear and logistic associations</h2>
+<h2>Which measures tracked reported happiness?</h2>
 <p>The linear model uses the three-level happiness score. Its adjusted \(R^2\) is \(0.1434\). A slope gives the fitted difference in that score for a one-step increase in a predictor, holding the other model variables fixed.</p>
 <p>The logistic model uses the binary response. An odds ratio multiplies the modeled odds of reporting “pretty happy” or “very happy” for the same one-step increase. Health and satisfaction are recoded so that higher values mean better ratings.</p>
 <table>
@@ -22,7 +29,7 @@
     <tr><th scope="row">Self-rated health</th><td>\(0.1008\)</td><td>\(1.148\)</td></tr>
   </tbody>
 </table>
-<p>Financial and job satisfaction have positive associations with happiness in both models. Self-rated health is positive in the linear model; its logistic interval includes an odds ratio of \(1\).</p>
+<p>Financial and job satisfaction have positive associations with happiness in both models. Self-rated health has a positive slope in the linear model. Its logistic interval includes an odds ratio of \(1\).</p>
 
 <h2>Marital status and the binary response</h2>
 <p>A separate descriptive comparison uses the \(3{,}940\) respondents with valid happiness and marital-status responses. The “pretty happy” or “very happy” share is \(87.3\%\) among married respondents and \(63.0\%\) among separated respondents. Cramér's \(V=0.19\) summarizes the strength of this categorical association.</p>
@@ -32,7 +39,8 @@
 </figure>
 
 <h2>Ranking probabilities and choosing a threshold</h2>
-<p>The logistic ROC curve has area \(0.741\), measuring how fitted probabilities rank the two response groups. At a probability threshold of \(0.5\), accuracy is \(81.47\%\); assigning every respondent to the majority group gives \(80.91\%\). These quantities are calculated on the same \(723\) respondents used to fit the model.</p>
+<p>The fitted model’s area under the ROC curve was 0.741. That score describes how often a person in the higher happiness group received a higher fitted probability than someone in the lower group, counting ties as half. Classification at 0.5 asks a different question. Two people can be ranked in the right order yet both end up above the threshold.</p>
+<p>To assess generalization, we would need to choose a threshold without using the evaluation sample, then report both groups’ error rates on new respondents.</p>
 
 <details class="technical">
   <summary>Confidence intervals and sample handling</summary>
@@ -42,3 +50,4 @@
   </div>
 </details>
 <p class="source-links"><a href="../../assets/gss-happiness/happiness-models.R" download>R model-definition excerpt</a><a href="../../assets/gss-happiness/model-results.json">Recorded numerical results</a></p>
+<p class="analysis-note">The group report supplied the fitted models and classification counts. AI assisted with the follow-up comparison to the majority answer.</p>

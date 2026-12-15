@@ -11,11 +11,19 @@
   "items": [
     {
       "section": "projects",
+      "slug": "kickstarter-funding",
+      "courseId": "linear-models",
+      "title": "Funding and success on Kickstarter",
+      "context": "Linear Models · Group final project · Fall 2026",
+      "summary": "Category slopes improved estimates in all five categories with final backer and update counts, and in only one without them."
+    },
+    {
+      "section": "projects",
       "slug": "gss-happiness",
       "courseId": "dealing-with-data",
       "title": "Happiness in the 2024 General Social Survey",
       "context": "Dealing with Data II · Group final project · Spring 2026",
-      "summary": "Regression models examine how health, satisfaction and social circumstances relate to reported happiness."
+      "summary": "A model classified 81% of respondents correctly but identified only 18 of the 138 who reported being “not too happy.”"
     },
     {
       "section": "projects",
@@ -24,7 +32,7 @@
       "kind": "mini-project",
       "title": "Bitcoin forecasting",
       "context": "Deep Learning · Mini-project · Spring 2026",
-      "summary": "Seven-day Bitcoin-return forecasts from LSTM, TCN and tree models, compared with a zero-return baseline.",
+      "summary": "The best neural network guessed the direction correctly on 243 of 459 dates. Why did predicting no change give a smaller average error?",
       "readLabel": "Read mini-project"
     },
     {

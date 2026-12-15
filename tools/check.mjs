@@ -147,14 +147,93 @@ async function verifyManifest(relative, counter) {
 const enzymeManifest = await verifyManifest('assets/enzyme/provenance.json', 'sourceFiles');
 const enzymeOriginals = ['enzyme_deterministic_stochastic.png', 'enzyme_comparison.json', 'MM_Heatmap.png', 'compare_enzyme_ode.py', 'gillespie_demo.py', 'MM_Heatmap.py', 'MM_Surface.py'];
 if (enzymeManifest.files.length !== enzymeOriginals.length || enzymeOriginals.some(file => !enzymeManifest.files.some(entry => entry.file === file))) failures.push('The seven original enzyme exports are incomplete.');
-for (const name of ['early', 'lac', 'observations']) await verifyManifest(`assets/systems-biology/${name}-provenance.json`, 'sourceFiles');
+for (const name of ['early', 'lac', 'observations', 'weekly']) await verifyManifest(`assets/systems-biology/${name}-provenance.json`, 'sourceFiles');
 for (const folder of [...catalog.courses.filter(id => id !== 'systems-biology'), ...catalog.items.map(item => item.slug)]) {
   await verifyManifest('assets/' + folder + '/provenance.json', 'sourceFiles');
 }
 await verifyManifest('vendor/mathjax/provenance.json', 'vendorFiles');
 await verifyManifest('vendor/fonts/provenance.json', 'vendorFiles');
 
-const pythonLibraries = new Set(['__future__', 'argparse', 'collections', 'csv', 'dataclasses', 'functools', 'hashlib', 'itertools', 'json', 'math', 'os', 'pathlib', 're', 'sqlite3', 'statistics', 'sys', 'time', 'typing', 'numpy', 'scipy', 'matplotlib', 'mpl_toolkits', 'pandas', 'sklearn', 'tensorflow', 'keras', 'torch', 'torchvision', 'PIL', 'cv2', 'segment_anything']);
+// Verify that the published follow-up claims still agree with the paired data.
+// These two numeric CSVs have one unquoted row per forecast or simulated path.
+async function diagnosticRows(relative, header) {
+  const [names, ...lines] = (await readFile(path.join(directory, 'assets', relative), 'utf8')).trim().split(/\r?\n/);
+  if (names !== header) throw new Error('Unexpected columns in ' + relative);
+  return lines.map(line => line.split(','));
+}
+async function checkResults(page, phrases) {
+  const html = await readFile(path.join(directory, page), 'utf8');
+  const text = plainText(html);
+  for (const phrase of phrases) {
+    if (!text.includes(phrase)) failures.push('Recheck ' + page + ' against the data: ' + phrase);
+  }
+}
+const forecasts = await diagnosticRows('bitcoin-forecasting/forecast-errors.csv',
+  'date,tcn_up,actual_up,tcn_minus_zero_absolute_error');
+const signed = forecasts.filter(([, model, outcome]) => model === outcome);
+const overshoots = signed.filter(([, , , gap]) => Number(gap) > 0);
+const wins = forecasts.filter(([, , , gap]) => Number(gap) < 0);
+if (signed.length !== overshoots.length + wins.length) failures.push('Unaccounted ties or opposite-sign wins');
+await checkResults('projects/bitcoin-forecasting/index.html', [
+  'direction right on ' + signed.length + ' dates',
+  'On ' + overshoots.length + ' dates',
+  'leaves ' + wins.length + ' dates',
+  ...['1', '0'].map(sign => signed.filter(row => row[2] === sign).length +
+      ' of ' + forecasts.filter(row => row[2] === sign).length)
+]);
+const errorByDirection = ['1', '0'].map(sign => {
+  const rows = forecasts.filter(r => r[2] === sign);
+  return rows.reduce((sum, row) => sum + Number(row[3]), 0) / rows.length;
+});
+await checkResults('projects/bitcoin-forecasting/index.html', [
+  'reduced average absolute error by ' + (-errorByDirection[0]).toFixed(5),
+  'increased error by ' + errorByDirection[1].toFixed(5)
+]);
+
+// R writes quotes around the string fields, none of which contain commas here.
+const categories = await diagnosticRows('kickstarter-funding/category-comparison.csv',
+  '"final_counts","category","n","rmse_common","rmse_separate","smaller_error","reduction_in_squared_error"');
+const campaignWins = [];
+for (const counts of ['"yes"', '"no"']) {
+  const rows = categories.filter(row => row[0] === counts);
+  const n = rows.reduce((total, row) => total + Number(row[2]), 0);
+  if (n !== 4305 || rows.length !== 5) failures.push('Kickstarter year comparison has incomplete categories');
+  const pooled = [3, 4].map(col =>
+    Math.sqrt(rows.reduce((total, row) => total + Number(row[2]) * Number(row[col]) ** 2, 0) / n));
+  await checkResults('projects/kickstarter-funding/index.html', [pooled.map(error => error.toFixed(4)).join(' ')]);
+  campaignWins.push(rows.reduce((total, row) => total + Number(row[5]), 0).toLocaleString('en-US'));
+}
+await checkResults('projects/kickstarter-funding/index.html', [
+  campaignWins[0] + ' campaigns with the counts and ' + campaignWins[1] + ' without them'
+]);
+
+const gss = JSON.parse(await readFile(path.join(directory, 'assets/gss-happiness/model-results.json'), 'utf8'));
+const fit = gss.final_model.logistic_fitting_sample;
+const { true_positive: tp, false_positive: fp, true_negative: tn, false_negative: fn } = fit.confusion_matrix;
+await checkResults('projects/gss-happiness/index.html', [
+  tp + ' of ' + (tp + fn), tn + ' of ' + (fp + tn),
+  (100 * (tp + tn) / (tp + tn + fp + fn)).toFixed(2) + '%',
+  (100 * (tp + fn) / (tp + tn + fp + fn)).toFixed(2) + '%'
+]);
+
+const lateRuns = (await diagnosticRows('systems-biology/late-readings.csv',
+  'run,observations,below_10,at_least_60')).map(row => row.map(Number));
+const both = lateRuns.filter(([, , low, high]) => low > 0 && high > 0).length;
+const total = lateRuns.reduce((sum, row) => sum + row[1], 0);
+const lowCount = lateRuns.reduce((sum, row) => sum + row[2], 0);
+const lowShare = lowCount / total;
+const variance = lateRuns.reduce((sum, [, n, low]) => sum + (low / n - lowShare) ** 2, 0) / (lateRuns.length - 1);
+if (lateRuns.some(row => row[1] !== lateRuns[0][1])) failures.push('Unequal reading counts across paths');
+await checkResults('courses/systems-biology/07-weekly-simulations.html', [
+  both + ' of ' + lateRuns.length + ' paths',
+  lateRuns.filter(row => row[2] && !row[3]).length + ' reached only the lower',
+  lateRuns.filter(row => !row[2] && row[3]).length + ' reached only the upper',
+  lowCount.toLocaleString('en-US') + ' below 10 out of ' + total.toLocaleString('en-US'),
+  (100 * Math.sqrt(lowShare * (1 - lowShare) / (total - 1))).toFixed(2) + ' percentage points',
+  (100 * Math.sqrt(variance / lateRuns.length)).toFixed(2) + ' percentage points'
+]);
+
+const pythonLibraries = new Set(['__future__', 'argparse', 'collections', 'csv', 'dataclasses', 'functools', 'hashlib', 'itertools', 'json', 'math', 'os', 'pathlib', 'random', 're', 'sqlite3', 'statistics', 'sys', 'time', 'typing', 'numpy', 'scipy', 'matplotlib', 'mpl_toolkits', 'pandas', 'sklearn', 'tensorflow', 'keras', 'torch', 'torchvision', 'PIL', 'cv2', 'segment_anything']);
 for (const filename of files.filter(file => file.endsWith('.py'))) {
   const source = await readFile(filename, 'utf8');
   for (const match of source.matchAll(/^\s*(?:from\s+([\w.]+)\s+import|import\s+([\w.]+))/gm)) {

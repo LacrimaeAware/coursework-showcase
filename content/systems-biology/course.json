@@ -48,6 +48,13 @@
       "shortTitle": "Product variability",
       "summary": "Summarize repeated runs with fixed-time CV maps and inspect time windows.",
       "record": "November 6–9 variability exercises"
+    },
+    {
+      "slug": "07-weekly-simulations",
+      "title": "Systems biology simulations by week",
+      "shortTitle": "Simulations by week",
+      "summary": "Follow the experiments from enzyme kinetics to the two peaks in late LacY expression. Each entry links the model or figure used that week.",
+      "record": "Fall 2026 · through December 4"
     }
   ]
 }

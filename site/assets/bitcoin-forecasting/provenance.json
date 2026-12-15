@@ -5,6 +5,11 @@
       "title": "Assignment 9 Short Report: Time Series Prediction with LSTMs",
       "sha256": "b72f791f775b246bc227d1416fe9165b74f46d00ec7c00aa9919f818e3ade1e0",
       "page": 4
+    },
+    {
+      "id": "held-out-forecasts",
+      "title": "BTC-USD seven-day test forecasts",
+      "sha256": "f636a4b36e2c968a039f447c5f9d34c0eceabe65cb6c81ff0811cd1b423b1da2"
     }
   ],
   "files": [
@@ -15,6 +20,30 @@
       "source": "deep-learning-assignment-9-revised-report",
       "page": 4,
       "figure": 6
+    },
+    {
+      "file": "weekly-comparison.csv",
+      "sha256": "450a64139e560a0e125ce18a3f8a721a2ecc1f49ec5af632611dc25f9411a57a",
+      "kind": "Follow-up weekday comparison of mean absolute errors",
+      "source": "held-out-forecasts"
+    },
+    {
+      "file": "weekly-differences.svg",
+      "sha256": "73c036d7fe321a620922179958d8ccd6d1ec86c5ce8a2ba229e52190e24117b6",
+      "kind": "Difference in test MAE by weekday",
+      "source": "held-out-forecasts"
+    },
+    {
+      "file": "forecast-errors.csv",
+      "source": "held-out-forecasts",
+      "kind": "Paired errors and direction indicators by forecast date",
+      "sha256": "c28cbd1c83a1f4b9de8548831d52e24d7cfa23364e57cb944d2a77f50a3bec7c"
+    },
+    {
+      "file": "forecast_check.py",
+      "source": "held-out-forecasts",
+      "kind": "Direction, loss comparison and circular block resampling",
+      "sha256": "8e8f285235d198dd755fd271b3e80868add285f4e3c1acfbf6a6899b0575b54e"
     }
   ]
 }

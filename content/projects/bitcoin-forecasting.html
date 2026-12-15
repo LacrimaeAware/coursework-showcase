@@ -1,19 +1,17 @@
-<h2>Seven-day Bitcoin log returns</h2>
-<p>Daily BTC-USD prices and market features are used to predict the change over the next \(7\) days. Sequence models are compared with a zero-return forecast.</p>
-<p>The target is a log return, \(r_t=\log(C_{t+7}/C_t)\), where \(C_t\) is the closing price on day \(t\). A prediction of \(r_t=0\) means the future closing price equals the current one. This persistence forecast is a useful reference because a curve can follow Bitcoin's broad price level while adding little information about its next change.</p>
-
-<h2>Price history and chronological evaluation</h2>
-<p>The inputs include \(136\) features describing past returns, volatility, momentum, calendar cycles and other markets. Rolling summaries use observations available by the prediction day. Training, validation and test periods occur in chronological order; scaling is fitted before the validation period.</p>
-<p>The selected long short-term memory network (LSTM) carries a learned state through the preceding \(60\) days of inputs. A temporal convolutional network (TCN) instead applies learned filters across a sequence. Extra Trees uses randomized decision trees that split observations by feature values, then averages their predictions.</p>
-<p>The final test comparison contains \(459\) targets. Model settings are selected on validation data, then evaluated on the later test period from January 2025 through April 2026.</p>
-
-<h2>Prediction error against persistence</h2>
-<figure>
-  <a href="../../assets/bitcoin-forecasting/model-comparison.png" target="_blank" rel="noreferrer" aria-label="Open the full-size Bitcoin model comparison"><img src="../../assets/bitcoin-forecasting/model-comparison.png" width="2048" height="1117" alt="Test return mean absolute error for nine Bitcoin forecasting models and baselines. Zero-return persistence has the smallest error, followed by the TCN, Extra Trees, and other baselines. The LSTM has higher error than persistence."></a>
-  <figcaption>Mean absolute error for the final test comparison; smaller values indicate more accurate return predictions. <a href="../../assets/bitcoin-forecasting/model-comparison.png" target="_blank" rel="noreferrer">Open full-size comparison</a></figcaption>
+<h2>Why did a forecast of zero beat the network?</h2>
+<p>Predicting no change gave the smallest average absolute error on 459 seven-day Bitcoin forecasts. The closest challenger, a temporal convolutional network (TCN), got the direction right on 243 dates. It did so mostly by predicting a rise.</p>
+<figure class="direction-chart">
+  <div class="score-row"><span>Rises identified</span><strong>226 of 233</strong></div>
+  <div class="score-track" aria-hidden="true"><span style="width:96.996%"></span></div>
+  <div class="score-row"><span>Falls identified</span><strong>17 of 226</strong></div>
+  <div class="score-track" aria-hidden="true"><span style="width:7.522%"></span></div>
+  <figcaption>The TCN predicted a rise on 435 of 459 dates. Always predicting a rise would have given 233 correct directions, just ten fewer than the network.</figcaption>
 </figure>
-<table>
-  <caption>Persistence and the selected learned models</caption>
+<p>On 21 dates the TCN predicted the right direction but more than twice the actual move. For instance, if the log return is 0.01, a forecast of 0.03 is twice as far from the outcome as zero. That leaves <strong>222 dates</strong> on which the TCN beat zero in absolute error.</p>
+
+<h2 id="errors">How large were the misses?</h2>
+<table class="numerical">
+  <caption>Seven-day forecast errors on the same 459 dates</caption>
   <thead><tr><th scope="col">Model</th><th scope="col">Return MAE</th></tr></thead>
   <tbody>
     <tr><th scope="row">Zero-return persistence</th><td>\(0.041450\)</td></tr>
@@ -22,5 +20,36 @@
     <tr><th scope="row">LSTM</th><td>\(0.047908\)</td></tr>
   </tbody>
 </table>
-<p>Mean absolute error (MAE) averages the absolute differences between predicted and actual log returns. The zero-return baseline has lower MAE than every learned model in this test comparison. The TCN has the lowest MAE among the learned models, while the selected LSTM has directional accuracy of \(47.71\%\): fewer than half its predicted return signs match the actual signs.</p>
-<p class="source-links"><a href="../../assets/deep-learning/btc-model-comparison.csv" download>Model comparison (CSV)</a><a href="../../assets/deep-learning/recorded-results.json">Numerical results</a></p>
+<p>Mean absolute error (MAE) averages the absolute difference between predicted and observed log returns. The TCN’s average error exceeded the baseline by 0.00111 log-return units, or 2.7%. Zero predicts no movement and has no up or down direction to score.</p>
+<p>On the 233 dates when Bitcoin rose over the next week, the network reduced average absolute error by <strong>0.00806</strong> relative to zero. On the 226 dates when it fell, the network increased error by <strong>0.01057</strong>. Its larger misses on declines more than offset its gains on rises. This breakdown uses the direction observed after each forecast.</p>
+
+<details class="technical">
+  <summary>Forecast target, inputs and chronological split</summary>
+  <div class="technical-content">
+<p>The target is a log return, \(r_t=\log(C_{t+7}/C_t)\), where \(C_t\) is the closing price on day \(t\). A prediction of \(r_t=0\) means the future closing price equals the current one. This persistence forecast is a useful reference because a curve can follow Bitcoin's broad price level while adding little information about its next change.</p>
+<p>The 136 inputs include rolling volatility, momentum, frequency summaries of past returns and lagged returns from other markets. The feature scaler used only dates before validation. A seven-day gap in forecast dates at each boundary kept the last training and validation targets inside their respective periods.</p>
+<p>Of the eligible forecasts, 2,134 went into training, 452 into validation and 459 into testing. Validation began on October 21, 2023. Test forecasts ran daily from January 22, 2025 through April 25, 2026, with the last outcome observed on May 2.</p>
+<p>We compared eight configurations using validation mean absolute error (MAE). Three long short-term memory networks (LSTMs) and two temporal convolutional networks (TCNs) used sequences of observations. Three tabular models used the features for a single forecast date. We evaluated the configuration with the lowest validation error in each group.</p>
+
+  </div>
+</details>
+
+<h2>Does the starting weekday matter?</h2>
+<p>Consecutive seven-day forecasts share six days of price changes. To check how much the result depended on overlapping returns, we regrouped the saved test forecasts by weekday. Each schedule contains 65 or 66 consecutive weeks with no overlap between returns.</p>
+<figure>
+  <a href="../../assets/bitcoin-forecasting/weekly-differences.svg" target="_blank" rel="noreferrer" aria-label="Open weekly forecast errors"><img src="../../assets/bitcoin-forecasting/weekly-differences.svg" width="660" height="428" alt="The TCN had higher absolute error on six schedules. Thursday was the only exception, with a difference of minus 0.000030."></a>
+  <figcaption>Positive differences favor the zero-return forecast. Each bar compares the TCN and the baseline on the same dates. <a href="../../assets/bitcoin-forecasting/weekly-differences.svg" target="_blank" rel="noreferrer">Open full-size figure</a></figcaption>
+</figure>
+<p>Predicting no change had the lowest MAE on six of the seven schedules. Thursday was a near tie, with 0.045023 for the TCN and 0.045053 for the baseline. The schedules reuse the same market history, so they provide a sensitivity check on the original comparison.</p>
+<h2>How much does the gap vary?</h2>
+<p>Resampling the errors in 14-day blocks gave a range of <strong>−0.00120 to +0.00352</strong> for the middle 95% of the average differences. The range includes zero. The baseline won on this history, but the margin was small enough to change sign in resampled histories.</p>
+<details class="technical">
+  <summary>Repeat the paired comparison and check other block lengths</summary>
+  <div class="technical-content">
+    <p>For each date, subtract the baseline absolute error from the TCN absolute error. This keeps the models paired on the same outcome. Sample consecutive blocks of these differences with replacement, wrapping past the last date to the first. Trim the final block to keep 459 dates and take the mean. Repeat 20,000 times at each block length.</p>
+    <p>The middle 95% ran from −0.00097 to +0.00323 for 7-day blocks and from −0.00136 to +0.00368 for 28-day blocks. This check assumes blocks from the test period are representative. It keeps the fitted models fixed and cannot account for new market conditions or retraining.</p>
+    <p>Save <a href="../../assets/bitcoin-forecasting/forecast-errors.csv" download>paired errors and directions</a> and <a href="../../assets/bitcoin-forecasting/forecast_check.py" download>forecast_check.py</a> together. Run <code>python forecast_check.py</code> with NumPy to reproduce the direction counts, error differences by outcome and block comparisons.</p>
+  </div>
+</details>
+<p class="source-links"><a href="../../assets/bitcoin-forecasting/model-comparison.png" target="_blank" rel="noreferrer">Original test figure</a><a href="../../assets/deep-learning/btc-model-comparison.csv" download>Model comparison (CSV)</a><a href="../../assets/bitcoin-forecasting/weekly-comparison.csv" download>Weekly comparison (CSV)</a><a href="../../assets/deep-learning/recorded-results.json">Numerical results</a></p>
+<p class="analysis-note">The course project compared forecasts on the test dates. AI assisted with the follow-up analysis of direction, error by outcome, weekly schedules and resampling.</p>

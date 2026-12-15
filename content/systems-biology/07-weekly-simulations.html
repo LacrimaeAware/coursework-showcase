@@ -1,0 +1,80 @@
+<p class="section-intro">The final histogram contains 12,120 readings from 120 simulated paths. <a href="#sampling">How much would treating every reading as independent understate the uncertainty?</a></p>
+<p>Jump to the <a href="#week-november-16">enzyme maps and LacY trajectories</a>, the <a href="#week-november-23">equilibrium S-curve</a>, or the <a href="#week-november-30">final histogram</a>.</p>
+
+<section aria-labelledby="september-november-examples">
+  <h2 id="september-november-examples">September to early November</h2>
+  <ul>
+    <li><strong>Early September.</strong> The <a href="01-enzyme-kinetics.html">enzyme kinetics tutorial</a> connects reaction rates, enzyme conservation and saturation.</li>
+    <li><strong>September 14.</strong> <a href="02-competitive-inhibition.html">Competitive inhibition</a> compares product formation at different starting inhibitor levels.</li>
+    <li><strong>October 2.</strong> <a href="03-lac-feedback.html">Lac feedback and stable states</a> links LacY transport to induction and compares two starting states at one external TMG level.</li>
+    <li><strong>Week of October 12.</strong> In the two-variable <a href="03-lac-feedback.html">TMG model</a>, LacY brings inducer into the cell, and internal inducer increases LacY production.</li>
+    <li><strong>October 20–25.</strong> A <a href="04-basins-of-attraction.html">basin map</a> shows which starting values lead to low or high LacY at the same external TMG level.</li>
+    <li><strong>October 30 to November 1.</strong> <a href="05-stochastic-reactions.html">Individual reaction events</a> compares random enzyme reaction paths with a deterministic ODE.</li>
+    <li><strong>November 6–9.</strong> <a href="06-product-variability.html">Product variability and observation time</a> maps the variation in one product reading per run and demonstrates how to select reaction events in a short time window.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="week-november-16">
+  <h2 id="week-november-16">November 16–20 · Enzyme maps and LacY trajectories</h2>
+  <h3>When the observation window changes</h3>
+  <p>The November 16 revision builds on the November 13 example. For each starting enzyme and substrate pair, run the model 100 times, pool the recorded product values from reactions within half a time unit of each target time, and divide their sample standard deviation by their mean. The November 9 snapshot exercise gives one held value per run at a shared time. The event-window map gives more weight to runs with more events in that window.</p>
+  <figure>
+    <a href="../../assets/systems-biology/new_maps.png" target="_blank" rel="noreferrer" aria-label="Open the full-size enzyme time-window maps"><img src="../../assets/systems-biology/new_maps.png" width="2040" height="1216" alt="Six product variability heatmaps with initial enzyme along the horizontal axis and initial substrate along the vertical axis. Early panels have many colored cells. Gray cells become more common at later observation times."></a>
+    <figcaption>Product CV from centered event windows at times 10, 50, 100, 500, 1500 and 5000. Gray marks a window where the selected records do not define a CV. <a href="../../assets/systems-biology/new_maps.png" target="_blank" rel="noreferrer">Open full-size enzyme maps</a></figcaption>
+  </figure>
+  <h3>November 19–20 · LacY paths from the same start</h3>
+  <p>At fixed external TMG of 10 µM, every run starts at internal TMG 1 and LacY 20. The MATLAB example draws 50 Gillespie trajectories in gray and the deterministic ODE in red. The ODE gives one model trajectory from that start, while the random reaction times and events yield a range of LacY histories.</p>
+  <div class="source-links">
+    <a href="../../assets/systems-biology/new_maps.m" download>Enzyme time-window maps (MATLAB)</a>
+    <a href="../../assets/systems-biology/lac_gillespie.m" download>LacY path comparison (MATLAB)</a>
+  </div>
+</section>
+
+<section aria-labelledby="week-november-23">
+  <h2 id="week-november-23">November 23 · Steady states from a cubic</h2>
+  <p>Set both rates to zero and use \(x=\beta y\), where \(x\) is internal TMG and \(y\) is LacY. The steady-state equation is \(\beta^2 y^2(y-\alpha)+\rho y-\alpha=0\). Choose a LacY level, solve for \(\beta^2\), and convert the uptake parameter \(\beta\) to external TMG. This traces the unstable middle branch as well as the two stable branches.</p>
+  <figure>
+    <a href="../../assets/systems-biology/lac-s-curve-cubic.png" target="_blank" rel="noreferrer" aria-label="Open the full-size LacY equilibrium S-curve"><img src="../../assets/systems-biology/lac-s-curve-cubic.png" width="1280" height="768" alt="External TMG versus steady-state LacY. Two solid stable branches are joined by a descending dashed unstable branch."></a>
+    <figcaption>At 10 µM external TMG and repression factor 167.1, the curve gives stable LacY levels near 0.66 and 92.52, with an unstable equilibrium near 6.82. The 3D view adds internal TMG and shows the three intersections with a fixed-input plane. <a href="../../assets/systems-biology/lac-s-curve-cubic.png" target="_blank" rel="noreferrer">Open full-size S-curve</a></figcaption>
+  </figure>
+  <p>Keep the driver and 3D helper in the same folder to run both views.</p>
+  <div class="source-links">
+    <a href="../../assets/systems-biology/lac_s_curve.m" download>S-curve driver (MATLAB)</a>
+    <a href="../../assets/systems-biology/lac_s_curve_3d.m" download>3D view helper (MATLAB)</a>
+  </div>
+</section>
+
+<section aria-labelledby="week-november-30">
+  <h2 id="week-november-30">November 30 to December 4 · LacY histograms</h2>
+  <p>Follow 120 independent runs at fixed external TMG of 2.5 µM and repression factor \(\rho=70\). Each snapshot histogram counts one LacY value held at the same clock time from every run. The late-window histogram pools the 101 equally spaced readings per run from time 500 through 600 and reports percentages. Readings from the same run are correlated.</p>
+  <figure>
+    <a href="../../assets/systems-biology/lac-histogram-late.png" target="_blank" rel="noreferrer" aria-label="Open the full-size late-window LacY histogram"><img src="../../assets/systems-biology/lac-histogram-late.png" width="1920" height="1440" alt="Late-window LacY histogram in ten-unit bins with a group near zero and a separate group at high expression. The vertical axis is percentage of readings."></a>
+    <figcaption>Equal-clock LacY readings from times 500–600. The low and high groups reflect how the runs spend time under these model settings. A histogram alone cannot tell us whether individual paths visited both groups. <a href="../../assets/systems-biology/lac-histogram-late.png" target="_blank" rel="noreferrer">Open full-size LacY histogram</a></figcaption>
+  </figure>
+  <h3 id="sampling">Did the same runs visit both groups?</h3>
+  <p>In the Python results, 38 of 120 paths had at least one reading below 10 and another at or above 60. Of the remaining paths, 28 reached only the lower of these two ranges and 54 reached only the upper one. These counts describe sampled values during the late window. They cannot tell us how many times a path crossed between the groups.</p>
+  <p>There were 4,205 below 10 out of 12,120 readings, or 34.7%. Averaging the 120 paths’ individual percentages gives the same estimate because each contributed 101 readings. The choice of unit changes the standard error.</p>
+  <table class="numerical">
+    <caption>Standard error of the estimated share below 10</caption>
+    <thead><tr><th scope="col">Assumed independent units</th><th scope="col">Standard error</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">12,120 readings</th><td>0.43 percentage points</td></tr>
+      <tr><th scope="row">120 simulated paths</th><td><strong>3.65 percentage points</strong></td></tr>
+    </tbody>
+  </table>
+  <p>Nearby readings on a path tend to agree. Using the 120 independent paths puts the standard error at more than eight times the estimate that treats every reading as independent.</p>
+  <details class="technical">
+    <summary>How to calculate the standard error from saved counts</summary>
+    <div class="technical-content">
+      <p>For each run, divide the count below 10 by 101. Take the sample standard deviation of the resulting 120 fractions and divide by \(\sqrt{120}\). This estimates the Monte Carlo error for the specified interval and initial state. It does not include uncertainty about the model or establish that the process has reached stationarity.</p>
+      <p>Save the <a href="../../assets/systems-biology/late-readings.csv" download>per-run counts</a> beside <a href="../../assets/systems-biology/reading_check.py" download>reading_check.py</a>. Run <code>python reading_check.py</code> with NumPy. To recreate the counts, include the Python simulation below and Matplotlib and add <code>--rebuild</code>.</p>
+    </div>
+  </details>
+  <p>The December 4 MATLAB script shows snapshots at times 5, 30, 100 and 500. It also counts how many individual runs were observed both below 10 and at or above 60 LacY units during the late window. The Python version uses snapshots at 10, 30 and 500 and produced the figure above.</p>
+  <div class="source-links">
+    <a href="https://lacrimaeaware.github.io/systems-biology-explorer/#histograms?preset=dec03">Explore the histogram</a>
+    <a href="../../assets/systems-biology/lac_histograms.m" download>LacY histogram simulation (MATLAB)</a>
+    <a href="../../assets/systems-biology/lac_histograms.py" download>LacY histogram simulation (Python)</a>
+  </div>
+</section>
+<p class="analysis-note">The comparison of sampling errors is a follow-up to the classroom simulations. AI assisted with coding and analysis.</p>

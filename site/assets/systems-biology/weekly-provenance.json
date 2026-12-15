@@ -1,0 +1,62 @@
+{
+  "copied_on": "2026-12-04",
+  "files": [
+    {
+      "file": "new_maps.png",
+      "source": "Course archive / new_maps.png",
+      "sha256": "d20fe7d0e8878e8b0092bf948c9355c05ccf825f5f54bfdaa8c0504462c24af2"
+    },
+    {
+      "file": "new_maps.m",
+      "source": "Course archive / new_maps.m",
+      "sha256": "cac44815bd50f3dc5fd1522b787a86e9e8be38646b57fee2446e59c3e8e9768a"
+    },
+    {
+      "file": "lac_gillespie.m",
+      "source": "Course archive / lac_gillespie.m",
+      "sha256": "5a9b3b6e39290109d3e31cb13aae10e536b4fb95af42e751b2b0d45e97430839"
+    },
+    {
+      "file": "lac_s_curve.m",
+      "source": "Course archive / lac_s_curve.m",
+      "sha256": "083452201db06f829306cbd5fd63943e67b43d913a5adf33e052dd6340d0f5a4"
+    },
+    {
+      "file": "lac_s_curve_3d.m",
+      "source": "Course archive / lac_s_curve_3d.m",
+      "sha256": "ef2e7d47cb3c2ca4694481277d20402b691532a1e2e68a6cf55f9c8acb78dd36"
+    },
+    {
+      "file": "lac-s-curve-cubic.png",
+      "source": "Course archive / lac-s-curve-cubic.png",
+      "sha256": "4e1ad4d410764dc78f0d5546b3e9a70f3d896fa43af2c6e2e9aa1f1ffd7f557b"
+    },
+    {
+      "file": "lac_histograms.m",
+      "source": "Course archive / lac_histograms.m",
+      "sha256": "aec5a2f222af2366430fbbeec2201dd912d7034a821ece6666065a8c216ce005"
+    },
+    {
+      "file": "lac_histograms.py",
+      "source": "Course archive / lac_histograms.py",
+      "sha256": "ae053a86cd90d1b88ac57b88d6580ab1ad9543f01a3e47471f65d31c5d16b6da"
+    },
+    {
+      "file": "lac-histogram-late.png",
+      "source": "Course archive / lac-histogram-late.png",
+      "sha256": "ffb223dc15f035f6cc0eca11e5804127acfe61ef2d6c570e55f4ed48b5d6df0d"
+    },
+    {
+      "file": "late-readings.csv",
+      "source": "lac_histograms.py",
+      "kind": "Counts in two ranges for each independent simulated path",
+      "sha256": "f8f9fb574cc0bd68e7da74f295ccd0f6b41cb60ae53b3a70431936c623e83c48"
+    },
+    {
+      "file": "reading_check.py",
+      "source": "lac_histograms.py",
+      "kind": "Monte Carlo uncertainty for repeated observations on the same path",
+      "sha256": "946c04eeb350faaadce8a50db1dbe5edfe5c1176377f48a590d1cb6bb4331e60"
+    }
+  ]
+}

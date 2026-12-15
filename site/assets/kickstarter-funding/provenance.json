@@ -1,0 +1,54 @@
+{
+  "sources": [
+    {
+      "id": "campaigns",
+      "title": "Reward-Based Crowdfunding Data, version 1",
+      "doi": "10.17632/9r6v4hsc8x.1",
+      "license": "CC BY 4.0",
+      "sha256": "c9183bbd6a34eed9c1e20c1e977db6a1111f5792ea469eecafc8b0b6540125fb"
+    },
+    {
+      "id": "model-summary",
+      "title": "Linear Models group project, final analysis",
+      "sha256": "5da9493aca58bc167321d4ac83b9e8b0f3785e63b65ae4a9d86a040e3437da1e"
+    }
+  ],
+  "files": [
+    {
+      "file": "goal-slopes.svg",
+      "sha256": "c07531870328452a1cb12da319d02c53fb24080703e35356c41316c6f9a13164",
+      "source": "model-summary",
+      "kind": "Category slopes from the final model"
+    },
+    {
+      "file": "funding.R",
+      "sha256": "9f26d9bc189fff5115035d387cad6d5638594c76876c4d77985359c547615555",
+      "source": "campaigns",
+      "kind": "Original specifications and retrospective split comparisons"
+    },
+    {
+      "file": "year-comparison.csv",
+      "sha256": "4a44355e1f89ada964385d4515c52860cbd9fa895200bd60ca224e2363a4a738",
+      "source": "campaigns",
+      "kind": "2022 fits evaluated on 2023 launches, by specification"
+    },
+    {
+      "file": "monthly-rmse.csv",
+      "sha256": "badb119ad6287e64c7ea6db50fa151d1c07811a97866feb9fdb5477aa4882187",
+      "source": "campaigns",
+      "kind": "Monthly root mean squared errors on 2023 launches"
+    },
+    {
+      "file": "monthly-slopes.svg",
+      "sha256": "7dbd43f69b1d09aa1b95b97369ca652895d6e1efb62fe4f3e3c2091840d6f021",
+      "source": "campaigns",
+      "kind": "Differences in monthly log-funding RMSE with and without final counts"
+    },
+    {
+      "file": "category-comparison.csv",
+      "source": "campaigns",
+      "kind": "Paired 2023 errors by category, with and without final counts",
+      "sha256": "9e2fe3cf4390a065360e06aab88dd5302ca2286d0b9273d6bdd64ffba6a5a375"
+    }
+  ]
+}

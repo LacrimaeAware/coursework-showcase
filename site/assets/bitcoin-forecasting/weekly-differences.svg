@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 428" width="660" height="428" role="img" aria-labelledby="heading">
+<title id="heading">TCN minus zero-return baseline, mean absolute error by forecast day</title>
+<rect width="660" height="428" rx="14" fill="#f4f7f6"/>
+<g fill="#173b44" font-family="Arial, sans-serif" font-size="23">
+<text x="24" y="39" font-weight="bold">Weekly MAE difference</text>
+<text x="636" y="39" text-anchor="end">TCN minus baseline</text>
+<path d="M202 62 V406" stroke="#556e72" stroke-width="2"/>
+<text x="24" y="92">Monday</text>
+<rect x="202.00" y="74" width="148.17" height="19" rx="2" fill="#147269"/>
+<text x="636" y="92" text-anchor="end">+0.001043</text>
+<text x="24" y="141">Tuesday</text>
+<rect x="202.00" y="123" width="9.25" height="19" rx="2" fill="#147269"/>
+<text x="636" y="141" text-anchor="end">+0.000065</text>
+<text x="24" y="190">Wednesday</text>
+<rect x="202.00" y="172" width="140.36" height="19" rx="2" fill="#147269"/>
+<text x="636" y="190" text-anchor="end">+0.000988</text>
+<text x="24" y="239">Thursday</text>
+<rect x="197.75" y="221" width="4.25" height="19" rx="2" fill="#9c4a24"/>
+<text x="636" y="239" text-anchor="end">−0.000030</text>
+<text x="24" y="288">Friday</text>
+<rect x="202.00" y="270" width="246.28" height="19" rx="2" fill="#147269"/>
+<text x="636" y="288" text-anchor="end">+0.001734</text>
+<text x="24" y="337">Saturday</text>
+<rect x="202.00" y="319" width="277.13" height="19" rx="2" fill="#147269"/>
+<text x="636" y="337" text-anchor="end">+0.001952</text>
+<text x="24" y="386">Sunday</text>
+<rect x="202.00" y="368" width="288.49" height="19" rx="2" fill="#147269"/>
+<text x="636" y="386" text-anchor="end">+0.002032</text>
+</g>
+</svg>
